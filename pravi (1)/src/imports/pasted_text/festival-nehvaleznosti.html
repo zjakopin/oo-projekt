@@ -427,6 +427,28 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
 .kurator-head{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .kurator-head::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--teal);flex-shrink:0}
 .kurator-text{font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text-dim);line-height:1.7}
+.audio-commentary,.curator-question,.school-timer,.discussion-card,.fragment-card,.class-results{display:none}
+.mode-teal-active .audio-commentary,.mode-teal-active .curator-question{display:block}
+.mode-amber-active .school-timer,.mode-amber-active .discussion-card.visible,.mode-amber-active .class-results{display:block}
+.audio-commentary{margin:12px 0 18px;padding:14px 16px;background:rgba(42,155,138,0.04);border:1px solid rgba(42,155,138,0.26);border-radius:3px}
+.audio-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent;border:0;color:var(--teal);font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;text-align:left}
+.audio-transcript{display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(42,155,138,0.2);font-family:var(--serif);font-size:13px;font-style:italic;line-height:1.7;color:var(--text-dim)}
+.audio-commentary.open .audio-transcript{display:block}
+.curator-question{margin:0 0 12px;padding:12px 14px;background:rgba(42,155,138,0.06);border-left:2px solid var(--teal);font-family:var(--serif);font-size:14px;font-style:italic;line-height:1.55;color:var(--text)}
+.school-timer{margin:0 0 12px;padding:10px 12px;background:rgba(200,169,110,0.06);border:1px solid var(--border-gold);border-radius:3px;color:var(--gold);font-size:10px;letter-spacing:0.12em;text-transform:uppercase}
+.school-timer strong{float:right;color:var(--text);font-weight:400}
+.school-timer.warning strong{color:var(--gold-bright)}
+.discussion-card{margin-top:12px;padding:12px 14px;background:rgba(200,169,110,0.05);border:1px solid var(--border-gold);border-radius:3px}
+.discussion-card .label{color:var(--gold);margin-bottom:6px}
+.discussion-card p{font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text-dim);line-height:1.6}
+.fragment-card{margin:16px 0;padding:12px 14px;background:rgba(122,106,176,0.05);border:1px solid rgba(122,106,176,0.28);border-radius:3px;color:var(--purple);font-size:10px;letter-spacing:0.12em;text-transform:uppercase}
+.fragment-card.revealed{display:block}
+.mode-teal-active .fragment-card,.mode-amber-active .fragment-card{display:block;border-color:var(--border-gold);background:rgba(200,169,110,0.04);color:var(--gold)}
+.mode-purple-active .solo-hidden{display:none!important}
+.mode-purple-active .interaction-box{margin-top:20px}
+.class-results{margin:20px 0;padding:16px;background:var(--surface2);border:1px solid var(--border-gold);border-radius:3px;text-align:left}
+.class-bar{height:6px;background:rgba(255,255,220,0.08);border-radius:1px;overflow:hidden;margin-top:5px}
+.class-bar span{display:block;height:100%;background:var(--gold)}
 .qr-block{display:none;margin:16px 0}
 .mode-purple-active .qr-block{display:block}
 .qr-scanner{background:var(--surface3);border:1px solid rgba(122,106,176,0.3);border-radius:3px;padding:16px;text-align:center;cursor:pointer;transition:all 0.25s}
@@ -490,7 +512,7 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
             </div>
             <div>
               <div style="font-size:12px;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Voden ogled</div>
-              <div class="caption" style="font-size:11px">Kurator vas vodi skozi Raadovo zgodbo z avdio komentarji</div>
+              <div class="caption" style="font-size:11px">Avdio komentarji, transkripti in vprašanja pred vsako izbiro</div>
             </div>
           </div>
           <div class="mode-card" id="mode-amber" onclick="selectMode('amber')">
@@ -499,7 +521,7 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
             </div>
             <div>
               <div style="font-size:12px;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Šolski ogled</div>
-              <div class="caption" style="font-size:11px">Interaktivne naloge brez pravilnih odgovorov, gamifikacija</div>
+              <div class="caption" style="font-size:11px">Dvominutne naloge, razpravna vprašanja in razredni rezultati</div>
             </div>
           </div>
           <div class="mode-card" id="mode-purple" onclick="selectMode('purple')">
@@ -508,7 +530,7 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
             </div>
             <div>
               <div style="font-size:12px;color:var(--purple);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Samostojen ogled</div>
-              <div class="caption" style="font-size:11px">Prosto raziskovanje, QR kode odklenejo kontekst</div>
+              <div class="caption" style="font-size:11px">Samo pogled, izbira in QR odklep fragmentov</div>
             </div>
           </div>
         </div>
@@ -539,7 +561,7 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
         </div>
         <h3 class="display-italic" style="font-size:20px;text-align:center;margin-bottom:14px">Način ogleda</h3>
         <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;text-align:center">
-          Voden ogled pokaže kuratorske opombe, šolski ogled poudari naloge, samostojen ogled odpira QR kontekst.
+          Voden ogled govori s kuratorjem. Šolski ogled meri čas in odpira razpravo. Samostojen ogled skrije razlago, dokler ne skeniraš QR oznake.
         </p>
       </div>
       <div id="onboard-step-2" class="onboard-step">
@@ -1073,7 +1095,7 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           Hvala za<br>(ne)hvaležnost.
         </h2>
         <div style="width:40px;height:1px;background:var(--border-gold);margin:0 auto 20px"></div>
-        <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:28px;font-style:italic">
+        <p id="end-summary" style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:28px;font-style:italic">
           Walid Raad nam je pokazal, da vsak arhiv laga — in da v tej laži tiči edina resnica, ki jo imamo o preteklosti.
         </p>
         <div style="background:var(--surface2);border:1px solid var(--border);border-radius:3px;padding:16px;margin-bottom:28px;text-align:left">
@@ -1099,7 +1121,42 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
 const state = {
   mode: 'teal',
   visited: new Set(),
-  choices: {}
+  choices: {},
+  qrUnlocked: new Set(),
+  timerRoom: null,
+  timerLeft: 120,
+  timerInterval: null
+};
+
+const roomFragments = {
+  1: 'FRAGMENT 01 · KRATER',
+  2: 'FRAGMENT 02 · IME',
+  3: 'FRAGMENT 03 · LASTNIŠTVO',
+  4: 'FRAGMENT 04 · IZBRIS',
+  5: 'FRAGMENT 05 · PROTEZA'
+};
+
+const curatorQuestions = {
+  1: 'Preden pošlješ sporočilo: ali je stavek na orožju še jezik ali že del nasilja?',
+  2: 'Preden poimenuješ slap: kdo dobi moč, ko se naravi doda politično ime?',
+  3: 'Preden izbereš dom umetnine: ali umetnina pripada kraju nastanka, kraju najdbe ali pogledu obiskovalca?',
+  4: 'Preden obnoviš mesto: katera izguba se ti zdi najmanj vidna?',
+  5: 'Preden izbereš napis: kateri stavek bi muzej najraje skril?'
+};
+
+const discussionQuestions = {
+  1: 'Razprava: ali sporočilo spremeni nasilje ali ga samo naredi bolj sprejemljivega?',
+  2: 'Razprava: katero ime bi razred ohranil in katero bi izbrisal?',
+  3: 'Razprava: kaj izgubi delo, ko mu določimo lastnika?',
+  4: 'Razprava: ali je rekonstrukcija lahko pravična, če nekoga preseli?',
+  5: 'Razprava: kateri napis najbolje razkrije institucijo?'
+};
+
+const classResults = {
+  flower: [['Josip Broz Tito', 34], ['Lastno ime', 29], ['Šejk Zayed', 22], ['S. Milošević', 15]],
+  place: [['Slovenija', 31], ['Internet', 26], ['Libanon', 21], ['Nikamor', 12], ['Skladišče', 10]],
+  time: [['Ohrani staro stavbo', 38], ['Pusti ruševine', 27], ['Zgradi novo stavbo', 21], ['Luksuzni kompleks', 14]],
+  final: [['Arhiv ni spomin. Je njegova proteza.', 36], ['Rekonstrukcija je novo nasilje.', 28], ['Resnica ne obstaja...', 23], ['Vsaka podobnost...', 13]]
 };
 
 // ── CLOCK ─────────────────────────────────────────────
@@ -1121,6 +1178,7 @@ function selectMode(mode) {
   document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
   document.getElementById('mode-' + mode).classList.add('active');
   applyModeClass();
+  setupModeAddons();
 }
 
 // ── NAVIGATION ─────────────────────────────────────────
@@ -1147,6 +1205,8 @@ function goTo(screenId) {
   // Scroll to top
   next.querySelector('.screen-content') && (next.querySelector('.screen-content').scrollTop = 0);
   applyModeClass();
+  setupModeAddons();
+  if (!screenId.startsWith('screen-room')) stopSchoolTimer();
   if(screenId==='screen-onboard'){
     onboardStep=0;
     document.querySelectorAll('.onboard-step').forEach(function(s,i){s.classList.toggle('active',i===0);});
@@ -1157,6 +1217,8 @@ function goTo(screenId) {
 }
 
 function goToRoom(num) {
+  setupModeAddons();
+  if (state.mode === 'amber') startSchoolTimer(num);
   goTo('screen-room' + num);
 }
 
@@ -1172,8 +1234,115 @@ function updateProgressUI() {
   }
 }
 
+function setupModeAddons() {
+  for (let i = 1; i <= 5; i++) {
+    const room = document.getElementById('screen-room' + i);
+    if (!room) continue;
+    const content = room.querySelector('.screen-content > div');
+    if (!content) continue;
+    content.querySelectorAll(':scope > p, :scope > div[style*="border-left"]').forEach(el => {
+      if (!el.classList.contains('interaction-box') && !el.classList.contains('qr-block')) {
+        el.classList.add('solo-hidden');
+      }
+    });
+
+    const interaction = room.querySelector('.interaction-box');
+    if (interaction && !interaction.previousElementSibling?.classList.contains('curator-question')) {
+      const q = document.createElement('div');
+      q.className = 'curator-question';
+      q.textContent = curatorQuestions[i];
+      interaction.before(q);
+    }
+    if (interaction && !interaction.querySelector('.school-timer')) {
+      const timer = document.createElement('div');
+      timer.className = 'school-timer';
+      timer.innerHTML = 'Čas za nalogo <strong data-room-timer="' + i + '">02:00</strong>';
+      interaction.prepend(timer);
+    }
+    if (interaction && !interaction.querySelector('.discussion-card')) {
+      const d = document.createElement('div');
+      d.className = 'discussion-card';
+      d.innerHTML = '<div class="label">Po interakciji</div><p>' + discussionQuestions[i] + '</p>';
+      interaction.append(d);
+    }
+
+    const kurator = room.querySelector('.kurator-block');
+    if (kurator && !kurator.nextElementSibling?.classList.contains('audio-commentary')) {
+      const audio = document.createElement('div');
+      audio.className = 'audio-commentary';
+      const transcript = kurator.querySelector('.kurator-text')?.textContent || '';
+      audio.innerHTML = '<button class="audio-toggle" onclick="toggleAudioCommentary(this)">Predvajaj avdio komentar <span>▸</span></button><div class="audio-transcript">' + transcript + '</div>';
+      kurator.after(audio);
+    }
+
+    const qr = room.querySelector('.qr-block');
+    if (qr && !qr.nextElementSibling?.classList.contains('fragment-card')) {
+      const fragment = document.createElement('div');
+      fragment.className = 'fragment-card';
+      fragment.id = 'fragment-room-' + i;
+      fragment.textContent = roomFragments[i];
+      qr.after(fragment);
+    }
+  }
+}
+
+function toggleAudioCommentary(btn) {
+  const box = btn.closest('.audio-commentary');
+  if (!box) return;
+  box.classList.toggle('open');
+  const icon = btn.querySelector('span');
+  if (icon) icon.textContent = box.classList.contains('open') ? '▾' : '▸';
+}
+
+function startSchoolTimer(roomNum) {
+  stopSchoolTimer();
+  state.timerRoom = roomNum;
+  state.timerLeft = 120;
+  updateSchoolTimer();
+  state.timerInterval = setInterval(function() {
+    state.timerLeft = Math.max(0, state.timerLeft - 1);
+    updateSchoolTimer();
+    if (state.timerLeft === 0) stopSchoolTimer();
+  }, 1000);
+}
+
+function stopSchoolTimer() {
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  state.timerInterval = null;
+}
+
+function updateSchoolTimer() {
+  const mins = Math.floor(state.timerLeft / 60).toString().padStart(2, '0');
+  const secs = (state.timerLeft % 60).toString().padStart(2, '0');
+  document.querySelectorAll('[data-room-timer="' + state.timerRoom + '"]').forEach(el => {
+    el.textContent = mins + ':' + secs;
+    const wrap = el.closest('.school-timer');
+    if (wrap) wrap.classList.toggle('warning', state.timerLeft <= 20);
+  });
+}
+
+function revealFragment(roomNum) {
+  const fragment = document.getElementById('fragment-room-' + roomNum);
+  if (fragment) fragment.classList.add('revealed');
+}
+
+function showDiscussion(roomNum) {
+  const card = document.querySelector('#screen-room' + roomNum + ' .discussion-card');
+  if (card) card.classList.add('visible');
+}
+
 function completeRoom(num) {
+  if (state.mode === 'purple' && !state.qrUnlocked.has(num)) {
+    const qr = document.querySelector('#screen-room' + num + ' .qr-scanner');
+    if (qr) {
+      qr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      qr.style.borderColor = 'var(--purple)';
+      setTimeout(function(){ qr.style.borderColor = ''; }, 700);
+    }
+    return;
+  }
   state.visited.add(num);
+  stopSchoolTimer();
   if (num < 5) {
     goToRoom(num + 1);
   } else {
@@ -1185,6 +1354,16 @@ function completeRoom(num) {
 function buildEndStats() {
   const el = document.getElementById('end-stats');
   const modeColor = modeColors[state.mode];
+  const summary = document.getElementById('end-summary');
+  if (summary) {
+    if (state.mode === 'teal') {
+      summary.innerHTML = 'Kuratorski povzetek: izbral/a si pot skozi imena, lastništvo in izbris. Najmočnejši vzorec tvojega ogleda je vprašanje, kdo sme zgodovino prevesti v razstavni predmet.';
+    } else if (state.mode === 'amber') {
+      summary.innerHTML = 'Razredni rezultati kažejo, da večina izbira ohranitev sledi pred čistimi rešitvami.';
+    } else {
+      summary.innerHTML = 'Ostane sled, ne razlaga.';
+    }
+  }
   const rows = [
     ['Način ogleda', `<span style="color:${modeColor}">${modeLabels[state.mode]}</span>`],
     ['Obiskanih sob', `${state.visited.size} / 5`],
@@ -1197,7 +1376,24 @@ function buildEndStats() {
       <span style="color:var(--text-dim)">${k}</span>
       <span style="color:var(--text)">${v}</span>
     </div>
-  `).join('');
+  `).join('') + buildClassResults();
+}
+
+function buildClassResults() {
+  if (state.mode !== 'amber') return '';
+  const groups = [
+    ['Soba 02 · poimenovanje', classResults.flower],
+    ['Soba 03 · dom umetnine', classResults.place],
+    ['Soba 04 · obnova', classResults.time],
+    ['Soba 05 · napis', classResults.final]
+  ];
+  return '<div class="class-results"><div class="label" style="color:var(--gold);margin-bottom:10px">Razredni rezultati</div>' +
+    groups.map(function(group) {
+      return '<div style="margin-bottom:14px"><div style="font-size:10px;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px">' + group[0] + '</div>' +
+        group[1].map(function(row) {
+          return '<div style="margin-bottom:7px"><div style="display:flex;justify-content:space-between;gap:10px;font-size:11px"><span>' + row[0] + '</span><span style="color:var(--gold)">' + row[1] + '%</span></div><div class="class-bar"><span style="width:' + row[1] + '%"></span></div></div>';
+        }).join('') + '</div>';
+    }).join('') + '</div>';
 }
 
 // ── SOBA 01: FLOWER CHOICE ─────────────────────────────
@@ -1437,6 +1633,8 @@ function transformMessage() {
   out.textContent = transforms[Math.floor(Math.random()*transforms.length)](msg);
   result.style.display='block';
   input.value='';
+  state.choices.message = out.textContent;
+  showDiscussion(1);
 }
 
 function nameWaterfall(choice) {
@@ -1460,6 +1658,7 @@ function nameWaterfall(choice) {
   };
   feedback.textContent = effects[choice] || ('Slap zdaj nosi ime: ' + name + '. Pokrajina se prilagodi. Za kako dolgo?');
   result.style.display='block';
+  showDiscussion(2);
   document.querySelectorAll('#screen-room2 .choice-btn').forEach(function(b){b.classList.remove('selected');});
   if(event && event.target) event.target.closest('.choice-btn').classList.add('selected');
 }
@@ -1476,6 +1675,7 @@ function choosePalette(choice) {
   };
   var result = document.getElementById('palette-result');
   if(result) { result.textContent=msgs[choice]||''; result.style.display='block'; }
+  showDiscussion(3);
   document.querySelectorAll('#screen-room3 .choice-btn').forEach(function(b){b.classList.remove('selected');});
   if(event && event.target) event.target.closest('.choice-btn').classList.add('selected');
 }
@@ -1490,6 +1690,7 @@ function chooseBeirut(choice) {
   };
   var result = document.getElementById('beirut-result');
   if(result) { result.textContent=msgs[choice]||''; result.style.display='block'; }
+  showDiscussion(4);
   document.querySelectorAll('#screen-room4 .choice-btn').forEach(function(b){b.classList.remove('selected');});
   if(event && event.target) event.target.closest('.choice-btn').classList.add('selected');
 }
@@ -1504,6 +1705,7 @@ function chooseWall(choice) {
   };
   var result = document.getElementById('wall-result');
   if(result) { result.textContent=contexts[choice]||''; result.style.display='block'; }
+  showDiscussion(5);
   document.querySelectorAll('#screen-room5 .choice-btn').forEach(function(b){b.classList.remove('selected');});
   if(event && event.target) event.target.closest('.choice-btn').classList.add('selected');
 }
@@ -1514,6 +1716,12 @@ function scanQR(el,revealId) {
   el.style.borderColor='var(--purple)';
   setTimeout(function(){
     reveal.classList.add('visible');
+    var match = revealId.match(/(\d+)$/);
+    if (match) {
+      var roomNum = parseInt(match[1], 10);
+      state.qrUnlocked.add(roomNum);
+      revealFragment(roomNum);
+    }
     el.style.borderColor='';
     var cap=el.querySelector('p');
     if(cap) cap.textContent='QR koda prebrana ✓';
@@ -1542,6 +1750,7 @@ function applyModeClass(){
 }
 
 applyModeClass();
+setupModeAddons();
 
 // ── INIT ─────────────────────────────────────────────
 // Nothing extra needed — all screens init on navigation
