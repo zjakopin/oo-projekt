@@ -462,7 +462,7 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
 .head{width:22px;height:22px;border-radius:50%;background:var(--text-faint);transition:all 0.4s}
 
 .kurator-block{display:none;margin:16px 0;padding:14px 16px;background:rgba(42,155,138,0.06);border-left:2px solid var(--teal-dim);border-radius:0 3px 3px 0}
-.mode-teal-active .kurator-block{display:block}
+.mode-teal-active .kurator-block{display:none}
 .kurator-head{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .kurator-head::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--teal);flex-shrink:0}
 .kurator-text{font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text-dim);line-height:1.7}
@@ -599,8 +599,8 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3"/></svg>
         </div>
         <h3 class="display-italic" style="font-size:20px;text-align:center;margin-bottom:14px">Način ogleda</h3>
-        <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;text-align:center">
-          Voden ogled govori s kuratorjem. Šolski ogled meri čas in odpira razpravo. Samostojen ogled skrije razlago, dokler ne skeniraš QR oznake.
+        <p id="onboard-mode-description" style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;text-align:center">
+          Sledite razstavi s pomočjo digitalnega kuratorskega komentarja. Pred vsako interakcijo vas pričaka vprašanje za razmislek, po ogledu pa prejmete kratek povzetek svojih izbir in interpretacij.
         </p>
       </div>
       <div id="onboard-step-2" class="onboard-step">
@@ -1211,13 +1211,26 @@ setInterval(updateClock, 30000);
 // ── MODE SELECTION ─────────────────────────────────────
 const modeLabels = { teal:'Voden ogled', amber:'Šolski ogled', purple:'Samostojen ogled' };
 const modeColors = { teal:'var(--teal)', amber:'var(--amber)', purple:'var(--purple)' };
+const modeDescriptions = {
+  teal: 'Sledite razstavi s pomočjo digitalnega kuratorskega komentarja. Pred vsako interakcijo vas pričaka vprašanje za razmislek, po ogledu pa prejmete kratek povzetek svojih izbir in interpretacij.',
+  amber: 'Razstavo raziskujete skupaj s skupino. V vsaki sobi vas čaka časovno omejena naloga, vprašanje za razpravo in možnost primerjave odgovorov z drugimi udeleženci. Na koncu si ogledate skupne rezultate razreda.',
+  purple: 'Razstavo odkrivate v svojem ritmu. Brez dolgih razlag — z QR/AR skeniranjem postopoma odklepate fragmente, slike in kratke namige. Na koncu prejmete osebni povzetek svojega obiska.'
+};
 
 function selectMode(mode) {
   state.mode = mode;
   document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
   document.getElementById('mode-' + mode).classList.add('active');
+  updateOnboardModeText();
   applyModeClass();
   setupModeAddons();
+}
+
+function updateOnboardModeText() {
+  const label = document.getElementById('onboard-mode-label');
+  const description = document.getElementById('onboard-mode-description');
+  if (label) label.textContent = modeLabels[state.mode];
+  if (description) description.textContent = modeDescriptions[state.mode];
 }
 
 // ── NAVIGATION ─────────────────────────────────────────
@@ -1247,6 +1260,7 @@ function goTo(screenId) {
   setupModeAddons();
   if (!screenId.startsWith('screen-room')) stopSchoolTimer();
   if(screenId==='screen-onboard'){
+    updateOnboardModeText();
     onboardStep=0;
     document.querySelectorAll('.onboard-step').forEach(function(s,i){s.classList.toggle('active',i===0);});
     document.querySelectorAll('.step-dot').forEach(function(d,i){d.classList.toggle('active',i===0);});
@@ -1789,6 +1803,7 @@ function applyModeClass(){
 }
 
 applyModeClass();
+updateOnboardModeText();
 setupModeAddons();
 
 // ── INIT ─────────────────────────────────────────────
