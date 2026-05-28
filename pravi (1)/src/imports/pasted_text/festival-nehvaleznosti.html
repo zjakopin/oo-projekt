@@ -1,0 +1,1551 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Festival (ne)hvaležnosti — Walid Raad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0e0d0b;
+  --surface:#141310;
+  --surface2:#1c1a14;
+  --surface3:#252319;
+  --gold:#c8a96e;
+  --gold-dim:#8a6e3f;
+  --gold-bright:#e8c882;
+  --text:#e8e4d4;
+  --text-dim:#9a9680;
+  --text-faint:#4a4840;
+  --teal:#2a9b8a;
+  --teal-dim:#1d6b61;
+  --teal-bright:#3dc4b0;
+  --amber:#c8a96e;
+  --purple:#7a6ab0;
+  --purple-dim:#52477a;
+  --border:rgba(255,255,220,0.07);
+  --border-gold:rgba(200,169,110,0.25);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'DM Mono','Courier New',monospace;
+  --r:2px;
+}
+html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{font-family:var(--mono);color:var(--text);font-size:13px;line-height:1.6}
+
+/* ── DEVICE FRAME ────────────────────────────────────── */
+#app-shell{
+  width:390px;height:844px;
+  margin:0 auto;
+  background:var(--bg);
+  border-radius:44px;
+  overflow:hidden;
+  position:relative;
+  border:1px solid rgba(255,255,220,0.12);
+  box-shadow:0 0 80px rgba(0,0,0,0.8);
+  display:flex;flex-direction:column;
+}
+@media(max-width:440px){
+  #app-shell{width:100vw;height:100dvh;border-radius:0;border:none;box-shadow:none}
+  body{overflow:auto}
+  html,body{height:auto}
+}
+@media(min-height:900px) and (min-width:440px){
+  body{display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:auto}
+}
+
+/* ── STATUS BAR ─────────────────────────────────────── */
+#status-bar{
+  height:44px;padding:14px 28px 0;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-shrink:0;position:relative;z-index:10;
+}
+#status-bar .time{font-size:15px;font-weight:500;letter-spacing:0.02em;color:var(--text)}
+#status-bar .icons{display:flex;gap:6px;align-items:center;opacity:0.8}
+#status-bar .icons svg{width:16px;height:16px;fill:currentColor}
+
+/* ── SCREENS ────────────────────────────────────────── */
+.screen{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.4s ease,transform 0.4s ease;
+  transform:translateY(12px);
+}
+.screen.active{
+  opacity:1;pointer-events:all;
+  transform:translateY(0);
+}
+.screen.exit-left{opacity:0;transform:translateX(-20px)}
+.screen.exit-right{opacity:0;transform:translateX(20px)}
+.screen-content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.screen-content::-webkit-scrollbar{display:none}
+
+/* ── NAV BAR ────────────────────────────────────────── */
+.nav-bar{
+  height:56px;flex-shrink:0;
+  display:flex;align-items:center;
+  padding:0 20px;
+  border-top:1px solid var(--border);
+  background:var(--bg);
+  position:relative;z-index:10;
+}
+.nav-back{
+  display:flex;align-items:center;gap:6px;
+  color:var(--gold-dim);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;transition:color 0.2s;background:none;border:none;font-family:var(--mono);
+}
+.nav-back:hover{color:var(--gold)}
+.nav-back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
+.nav-title{
+  position:absolute;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--text-dim);white-space:nowrap;
+}
+
+/* ── MODE INDICATOR ─────────────────────────────────── */
+.mode-dot{
+  width:6px;height:6px;border-radius:50%;
+  display:inline-block;margin-right:6px;flex-shrink:0;
+}
+.mode-teal .mode-dot{background:var(--teal)}
+.mode-amber .mode-dot{background:var(--amber)}
+.mode-purple .mode-dot{background:var(--purple)}
+
+/* ── TYPOGRAPHY UTILS ───────────────────────────────── */
+.display{font-family:var(--serif);font-weight:300;line-height:1.15;color:var(--text)}
+.display-italic{font-family:var(--serif);font-style:italic;font-weight:300;line-height:1.2}
+.label{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim)}
+.caption{font-size:11px;color:var(--text-dim);line-height:1.5}
+.mono-sm{font-size:11px;font-family:var(--mono);color:var(--text-dim)}
+
+/* ── CARDS ──────────────────────────────────────────── */
+.card{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:3px;
+  padding:20px;
+}
+.card-gold{border-color:var(--border-gold)}
+
+/* ── BUTTONS ────────────────────────────────────────── */
+.btn{
+  display:block;width:100%;padding:14px 20px;
+  border:1px solid var(--border-gold);
+  border-radius:var(--r);
+  background:transparent;
+  color:var(--gold);font-family:var(--mono);font-size:12px;letter-spacing:0.08em;
+  cursor:pointer;transition:all 0.2s;text-align:center;
+}
+.btn:hover,.btn:active{background:rgba(200,169,110,0.08);border-color:var(--gold)}
+.btn-primary{
+  background:var(--gold);color:var(--bg);
+  border-color:var(--gold);font-weight:500;
+}
+.btn-primary:hover{background:var(--gold-bright)}
+.btn-ghost{
+  border-color:var(--border);color:var(--text-dim);
+}
+.btn-ghost:hover{border-color:var(--border-gold);color:var(--gold-dim)}
+
+/* ── PROGRESS BAR ───────────────────────────────────── */
+.progress-track{height:2px;background:rgba(255,255,220,0.06);border-radius:1px;overflow:hidden}
+.progress-fill{height:100%;background:var(--gold);transition:width 0.6s ease;border-radius:1px}
+
+/* ── ROOM LIST ITEM ─────────────────────────────────── */
+.room-item{
+  display:flex;align-items:center;gap:16px;
+  padding:18px 20px;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background 0.2s;
+}
+.room-item:hover,.room-item:active{background:var(--surface2)}
+.room-item:last-child{border-bottom:none}
+.room-num{
+  font-family:var(--mono);font-size:11px;color:var(--text-faint);
+  width:22px;flex-shrink:0;
+}
+.room-info{flex:1}
+.room-title{font-family:var(--serif);font-size:16px;font-weight:400;color:var(--text);margin-bottom:3px}
+.room-sub{font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase}
+.room-status{
+  width:8px;height:8px;border-radius:50%;border:1px solid var(--text-faint);
+  flex-shrink:0;
+}
+.room-status.visited{background:var(--gold);border-color:var(--gold)}
+.room-chevron{color:var(--text-faint);flex-shrink:0}
+.room-chevron svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+/* ── INTERACTION CONTAINERS ─────────────────────────── */
+.interaction-box{
+  background:var(--surface);
+  border:1px solid var(--border-gold);
+  border-radius:3px;
+  padding:24px 20px;
+}
+.response-msg{
+  font-family:var(--serif);font-size:15px;font-style:italic;
+  color:var(--text);line-height:1.6;
+  padding:16px 0;
+  border-top:1px solid var(--border);
+  margin-top:16px;
+  display:none;
+}
+.response-msg.visible{display:block}
+
+/* ── CHOICE GRID ────────────────────────────────────── */
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice-btn{
+  padding:14px 10px;
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  background:var(--surface3);
+  color:var(--text-dim);
+  font-family:var(--mono);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.25s;text-align:center;line-height:1.4;
+}
+.choice-btn:hover{border-color:var(--border-gold);color:var(--gold)}
+.choice-btn.selected{
+  border-color:var(--gold);color:var(--gold);
+  background:rgba(200,169,110,0.06);
+}
+
+/* ── SLIDER ─────────────────────────────────────────── */
+.slider-wrap{padding:8px 0 20px}
+.slider-track{position:relative;height:2px;background:rgba(255,255,220,0.08);border-radius:1px;margin:8px 0}
+input[type=range]{
+  width:100%;height:2px;-webkit-appearance:none;appearance:none;
+  background:transparent;cursor:pointer;
+  position:relative;z-index:2;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--gold);border:none;cursor:pointer;
+  box-shadow:0 0 0 3px rgba(200,169,110,0.15);
+}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,255,220,0.08)}
+.slider-labels{display:flex;justify-content:space-between;margin-top:6px}
+
+/* ── DRAG LIGHT ─────────────────────────────────────── */
+#light-canvas{
+  width:100%;height:220px;
+  background:var(--surface);
+  border-radius:var(--r);
+  cursor:crosshair;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+.light-figure{
+  position:absolute;bottom:0;
+  display:flex;flex-direction:column;align-items:center;
+  pointer-events:none;
+}
+.figure-body{
+  width:2px;height:60px;background:rgba(232,228,212,0.12);
+  position:relative;
+}
+.figure-shadow{
+  position:absolute;bottom:0;left:50%;
+  transform-origin:bottom center;
+  background:rgba(0,0,0,0.4);
+  border-radius:2px 2px 0 0;
+  transition:all 0.15s ease;
+}
+
+/* ── CARD FLIP (Soba 04) ────────────────────────────── */
+.flip-card{perspective:800px;height:140px;cursor:pointer}
+.flip-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform 0.6s ease;
+}
+.flip-inner.flipped{transform:rotateY(180deg)}
+.flip-front,.flip-back{
+  position:absolute;inset:0;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:1px solid var(--border-gold);
+  border-radius:3px;padding:20px;
+  background:var(--surface2);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.flip-back{transform:rotateY(180deg);background:var(--surface3)}
+
+/* ── TYPEWRITER ─────────────────────────────────────── */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--gold);animation:blink 1s step-end infinite;vertical-align:text-bottom;margin-left:2px}
+
+/* ── SPLASH SCREEN ──────────────────────────────────── */
+#screen-splash .bg-texture{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(200,169,110,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(42,155,138,0.03) 0%, transparent 50%);
+}
+#screen-splash .scan-line{
+  position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,169,110,0.15),transparent);
+  animation:scan 8s linear infinite;
+  pointer-events:none;
+}
+@keyframes scan{0%{top:-1px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+
+/* ── IMAGE PLACEHOLDER ──────────────────────────────── */
+.room-img{
+  width:100%;height:160px;
+  background:var(--surface2);
+  border-radius:var(--r);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;
+  border:1px solid var(--border);
+}
+.room-img-inner{
+  width:100%;height:100%;
+  background:repeating-linear-gradient(
+    45deg,
+    var(--surface) 0px,
+    var(--surface) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ── FADE-IN ANIMATION ──────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp 0.5s ease forwards}
+.fade-up-1{animation-delay:0.1s;opacity:0}
+.fade-up-2{animation-delay:0.2s;opacity:0}
+.fade-up-3{animation-delay:0.3s;opacity:0}
+.fade-up-4{animation-delay:0.4s;opacity:0}
+
+/* ── FINAL QUESTION ─────────────────────────────────── */
+.final-choice{
+  display:flex;flex-direction:column;gap:10px;
+  padding:20px 0;
+}
+.final-btn{
+  padding:18px 20px;
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  background:transparent;
+  color:var(--text);font-family:var(--serif);font-size:15px;font-style:italic;
+  cursor:pointer;transition:all 0.3s;text-align:left;line-height:1.4;
+}
+.final-btn:hover,.final-btn:active{
+  border-color:var(--gold-dim);
+  background:rgba(200,169,110,0.04);
+  color:var(--gold);
+}
+.final-btn.chosen{
+  border-color:var(--gold);
+  background:rgba(200,169,110,0.06);
+  color:var(--gold);
+}
+
+/* ── SCROLL INDICATOR ───────────────────────────────── */
+.scroll-hint{
+  position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  opacity:0.4;pointer-events:none;
+}
+.scroll-hint span{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim)}
+.scroll-hint svg{width:14px;height:14px;stroke:var(--text-dim);fill:none;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* ── SEPARATOR ──────────────────────────────────────── */
+.divider{height:1px;background:var(--border);margin:20px 0}
+.divider-gold{height:1px;background:var(--border-gold);margin:20px 0}
+
+/* ── TAG ────────────────────────────────────────────── */
+.tag{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 8px;border:1px solid var(--border-gold);border-radius:1px;
+  font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-dim);
+}
+
+/* ── NOISE OVERLAY ──────────────────────────────────── */
+#noise{
+  position:fixed;inset:0;pointer-events:none;opacity:0.025;z-index:1000;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── ONBOARDING DOTS ────────────────────────────────── */
+.mode-cards{display:flex;flex-direction:column;gap:10px;padding:0 0 20px}
+.mode-card{
+  padding:16px 18px;
+  border:1px solid var(--border);
+  border-radius:3px;cursor:pointer;
+  transition:all 0.25s;
+  display:flex;align-items:flex-start;gap:14px;
+}
+.mode-card:hover{border-color:var(--border-gold)}
+.mode-card.active{border-color:var(--gold);background:rgba(200,169,110,0.04)}
+.mode-icon{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;
+}
+.mode-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+/* ── ARCHIVE CARDS (Soba 04) ────────────────────────── */
+.archive-grid{display:flex;flex-direction:column;gap:12px}
+.archive-card{
+  padding:16px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--r);position:relative;overflow:hidden;
+}
+.archive-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 60%,rgba(200,169,110,0.03));
+  pointer-events:none;
+}
+.stamp{
+  position:absolute;right:12px;top:12px;
+  border:1px solid rgba(200,169,110,0.3);
+  border-radius:2px;padding:2px 6px;
+  font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-dim);
+  transform:rotate(3deg);
+}
+
+/* ── GUILT PROTOTYPE (Soba 05) ────────────────────────── */
+.guilt-figure{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:24px 0;
+}
+.legs-container{display:flex;gap:6px;position:relative}
+.leg{
+  width:12px;height:50px;background:var(--text-faint);border-radius:2px 2px 4px 4px;
+  transition:all 0.4s ease;
+}
+.torso{width:28px;height:40px;background:var(--text-faint);border-radius:3px;transition:all 0.4s}
+.head{width:22px;height:22px;border-radius:50%;background:var(--text-faint);transition:all 0.4s}
+
+.kurator-block{display:none;margin:16px 0;padding:14px 16px;background:rgba(42,155,138,0.06);border-left:2px solid var(--teal-dim);border-radius:0 3px 3px 0}
+.mode-teal-active .kurator-block{display:block}
+.kurator-head{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.kurator-head::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.kurator-text{font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text-dim);line-height:1.7}
+.qr-block{display:none;margin:16px 0}
+.mode-purple-active .qr-block{display:block}
+.qr-scanner{background:var(--surface3);border:1px solid rgba(122,106,176,0.3);border-radius:3px;padding:16px;text-align:center;cursor:pointer;transition:all 0.25s}
+.qr-scanner:hover{border-color:var(--purple)}
+.qr-frame{width:72px;height:72px;margin:0 auto 10px;position:relative;display:flex;align-items:center;justify-content:center}
+.qr-corner{position:absolute;width:16px;height:16px;border-color:var(--purple);border-style:solid}
+.qr-corner.tl{top:0;left:0;border-width:2px 0 0 2px}.qr-corner.tr{top:0;right:0;border-width:2px 2px 0 0}
+.qr-corner.bl{bottom:0;left:0;border-width:0 0 2px 2px}.qr-corner.br{bottom:0;right:0;border-width:0 2px 2px 0}
+@keyframes scanLine{0%{top:8px;opacity:1}100%{top:64px;opacity:0.3}}
+.qr-scan-line{position:absolute;left:4px;right:4px;height:1px;background:var(--purple);opacity:0.7;animation:scanLine 1.5s ease-in-out infinite alternate}
+.qr-dot-grid{display:grid;grid-template-columns:repeat(5,8px);gap:3px;opacity:0.3}
+.qr-dot{width:8px;height:8px;background:var(--purple);border-radius:1px}
+.qr-reveal{display:none;margin-top:12px;padding:12px 14px;background:var(--surface);border:1px solid rgba(122,106,176,0.2);border-radius:2px;text-align:left}
+.qr-reveal.visible{display:block}
+#screen-onboard .step-dots{display:flex;gap:6px;justify-content:center;margin:16px 0}
+#screen-onboard .step-dot{width:6px;height:6px;border-radius:50%;background:var(--text-faint);transition:background 0.3s}
+#screen-onboard .step-dot.active{background:var(--gold)}
+.onboard-step{display:none}.onboard-step.active{display:block}
+.onboard-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.onboard-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5}
+#share-toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--surface3);border:1px solid var(--border-gold);border-radius:3px;padding:10px 20px;font-size:11px;letter-spacing:0.08em;color:var(--gold);opacity:0;transition:all 0.3s;pointer-events:none;z-index:999;white-space:nowrap}
+#share-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="noise"></div>
+
+<div id="app-shell">
+  <!-- STATUS BAR -->
+  <div id="status-bar">
+    <span class="time" id="clock">21:07</span>
+    <div class="icons">
+      <svg viewBox="0 0 24 24"><path d="M1 6h4v12H1zm6-4h4v16H7zm6 8h4v8h-4zm6-4h4v12h-4z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M1 7l5-5 4 4 6-6 5 5v2H1V7zm0 4h22v9a2 2 0 01-2 2H3a2 2 0 01-2-2v-9z"/></svg>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN: SPLASH
+  ══════════════════════════════════════════════ -->
+  <div class="screen active" id="screen-splash" style="justify-content:space-between;padding:0 0 0">
+    <div class="bg-texture"></div>
+    <div class="scan-line"></div>
+    <div class="screen-content" style="display:flex;flex-direction:column;justify-content:space-between;padding:40px 28px 0">
+      <div>
+        <div class="label fade-up fade-up-1" style="margin-bottom:12px">Moderna galerija Ljubljana · 2025</div>
+        <h1 class="display fade-up fade-up-2" style="font-size:40px;letter-spacing:-0.01em;margin-bottom:8px">Festival<br><span class="display-italic">(ne)hvaležnosti</span></h1>
+        <div class="fade-up fade-up-3" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+          <span class="label" style="color:var(--gold-dim)">Walid Raad</span>
+        </div>
+        <p class="caption fade-up fade-up-4" style="margin-top:16px;max-width:280px;line-height:1.7;font-family:var(--serif);font-size:14px;font-style:italic;color:var(--text-dim)">
+          »Arhiv ni spomin. Je njegova proteza — nadomestek za tisto, kar smo izgubili.«
+        </p>
+      </div>
+      <div class="fade-up fade-up-4" style="padding-bottom:8px">
+        <p style="font-size:11px;color:var(--text-faint);margin-bottom:20px;letter-spacing:0.04em">Izberite način ogleda razstave</p>
+        <div class="mode-cards">
+          <div class="mode-card active" id="mode-teal" onclick="selectMode('teal')">
+            <div class="mode-icon" style="background:rgba(42,155,138,0.12);color:var(--teal)">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M4.22 4.22l2.12 2.12m11.32 11.32l2.12 2.12M1 12h3m16 0h3M4.22 19.78l2.12-2.12m11.32-11.32l2.12-2.12"/></svg>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Voden ogled</div>
+              <div class="caption" style="font-size:11px">Kurator vas vodi skozi Raadovo zgodbo z avdio komentarji</div>
+            </div>
+          </div>
+          <div class="mode-card" id="mode-amber" onclick="selectMode('amber')">
+            <div class="mode-icon" style="background:rgba(200,169,110,0.1);color:var(--gold)">
+              <svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM9 12l2 2 4-4"/></svg>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Šolski ogled</div>
+              <div class="caption" style="font-size:11px">Interaktivne naloge brez pravilnih odgovorov, gamifikacija</div>
+            </div>
+          </div>
+          <div class="mode-card" id="mode-purple" onclick="selectMode('purple')">
+            <div class="mode-icon" style="background:rgba(122,106,176,0.1);color:var(--purple)">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--purple);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Samostojen ogled</div>
+              <div class="caption" style="font-size:11px">Prosto raziskovanje, QR kode odklenejo kontekst</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="goTo('screen-onboard')" style="margin-top:8px">Začni ogled →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-onboard" style="padding-top:44px">
+    <div class="screen-content" style="display:flex;flex-direction:column;padding:24px 28px 20px">
+      <div style="margin-bottom:20px">
+        <div class="label" style="margin-bottom:8px;color:var(--gold-dim)" id="onboard-mode-label">Voden ogled</div>
+        <h2 class="display" style="font-size:24px;margin-bottom:6px">Kako bo potekalo</h2>
+        <p class="caption" style="font-style:italic;font-family:var(--serif)">Kratek vodič skozi razstavo</p>
+      </div>
+      <div id="onboard-step-0" class="onboard-step active">
+        <div class="onboard-icon" style="background:rgba(200,169,110,0.1);color:var(--gold)">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3 class="display-italic" style="font-size:20px;text-align:center;margin-bottom:14px">5 sob razstave</h3>
+        <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;text-align:center">
+          Razstava <em>Festival (ne)hvaležnosti</em> Walida Raada se odvija v petih sobah Moderne galerije Ljubljana. Vsaka soba je arhiv. Vsak arhiv skriva fikcijo.
+        </p>
+      </div>
+      <div id="onboard-step-1" class="onboard-step">
+        <div class="onboard-icon" style="background:rgba(42,155,138,0.1);color:var(--teal)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3"/></svg>
+        </div>
+        <h3 class="display-italic" style="font-size:20px;text-align:center;margin-bottom:14px">Način ogleda</h3>
+        <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;text-align:center">
+          Voden ogled pokaže kuratorske opombe, šolski ogled poudari naloge, samostojen ogled odpira QR kontekst.
+        </p>
+      </div>
+      <div id="onboard-step-2" class="onboard-step">
+        <div class="onboard-icon" style="background:rgba(200,169,110,0.1);color:var(--gold)">
+          <svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 01-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/></svg>
+        </div>
+        <h3 class="display-italic" style="font-size:20px;text-align:center;margin-bottom:14px">Interakcije brez pravilnih odgovorov</h3>
+        <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;text-align:center">
+          V vsaki sobi boste naleteli na nalogo. Ni pravilnih odgovorov, vaš odziv je del razstave.
+        </p>
+      </div>
+      <div class="step-dots">
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+      </div>
+      <button class="btn btn-primary" id="onboard-next-btn" onclick="onboardNext()">Naprej →</button>
+      <button class="btn btn-ghost" style="margin-top:8px" onclick="goTo('screen-map')">Preskoči</button>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-back" onclick="goTo('screen-splash')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Nazaj
+      </button>
+      <span class="nav-title">Uvod</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN: MAP / ROOM LIST
+  ══════════════════════════════════════════════ -->
+  <div class="screen" id="screen-map" style="padding-top:44px">
+    <div class="screen-content">
+      <!-- Header -->
+      <div style="padding:20px 24px 0">
+        <div id="map-mode-tag" class="tag" style="margin-bottom:14px"><span class="mode-dot" id="map-mode-dot"></span><span id="map-mode-label">Voden ogled</span></div>
+        <h2 class="display" style="font-size:26px;margin-bottom:6px">Pet sob razstave</h2>
+        <p class="caption" style="font-family:var(--serif);font-size:13px;font-style:italic;margin-bottom:20px">Vsaka soba je arhiv. Vsak arhiv je fikcija.</p>
+        <!-- Progress -->
+        <div style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">
+          <span class="label">Napredek</span>
+          <span class="mono-sm" id="progress-label">0 / 5 sob</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:24px">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <!-- Room list -->
+      <div style="border-top:1px solid var(--border)">
+        <div class="room-item" onclick="goToRoom(1)">
+          <span class="room-num">01</span>
+          <div class="room-info">
+            <div class="room-title">VW hrošč / USS New Jersey</div>
+            <div class="room-sub">Granata · Ladja · Anti-spomenik</div>
+          </div>
+          <div class="room-status" id="status-1"></div>
+          <div class="room-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="room-item" onclick="goToRoom(2)">
+          <span class="room-num">02</span>
+          <div class="room-info">
+            <div class="room-title">Nestanovitna slapova</div>
+            <div class="room-sub">Slap · Rože · Politična narava</div>
+          </div>
+          <div class="room-status" id="status-2"></div>
+          <div class="room-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="room-item" onclick="goToRoom(3)">
+          <span class="room-num">03</span>
+          <div class="room-info">
+            <div class="room-title">5 palet</div>
+            <div class="room-sub">Palete · V skulpture · Vizitke</div>
+          </div>
+          <div class="room-status" id="status-3"></div>
+          <div class="room-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="room-item" onclick="goToRoom(4)">
+          <span class="room-num">04</span>
+          <div class="room-info">
+            <div class="room-title">Solidere · Beirut</div>
+            <div class="room-sub">Rekonstrukcija · 1994–1997</div>
+          </div>
+          <div class="room-status" id="status-4"></div>
+          <div class="room-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="room-item" onclick="goToRoom(5)">
+          <span class="room-num">05</span>
+          <div class="room-info">
+            <div class="room-title">Museum of Mortal Guilt</div>
+            <div class="room-sub">Prototipi z dvojnimi nogami · Zaključek</div>
+          </div>
+          <div class="room-status" id="status-5"></div>
+          <div class="room-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+      </div>
+      <!-- Info card -->
+      <div style="padding:20px 24px 30px">
+        <div class="card">
+          <div class="label" style="margin-bottom:10px">O umetnosti Walida Raada</div>
+          <p style="font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text-dim);line-height:1.7">
+            Libanonsko-ameriški umetnik ustvarja fiktivne arhive o resnični travmi. Meja med dejstvi in fikcijo je njegovo osrednje ustvarjalno orodje.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-back" onclick="goTo('screen-splash')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Nazaj
+      </button>
+      <span class="nav-title" id="nav-title-map"></span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN: SOBA 01 — THE ATLAS GROUP
+  ══════════════════════════════════════════════ -->
+  <div class="screen" id="screen-room1" style="padding-top:44px">
+    <div class="screen-content">
+      <div style="padding:20px 24px 30px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+          <span class="mono-sm">SOBA 01</span>
+          <div style="flex:1;height:1px;background:var(--border)"></div>
+        </div>
+        <h2 class="display" style="font-size:28px;margin-bottom:6px">VW hrošč / USS New Jersey</h2>
+        <p class="caption" style="font-family:var(--serif);font-style:italic;margin-bottom:4px;color:var(--text-dim)">Granata · Ladja · Anti-spomenik</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px">
+          <span class="tag">LADJA</span><span class="tag">OROŽJE</span><span class="tag">SPOMIN</span>
+        </div>
+
+        <div class="room-img" style="margin-bottom:20px">
+          <div class="room-img-inner">
+            <p class="caption" style="text-align:center;padding:0 20px;font-style:italic">
+              Volkswagen hrošč kot anti-spomenik granati USS New Jersey
+            </p>
+          </div>
+        </div>
+
+        <div class="kurator-block">
+          <div class="kurator-head">Kurator · USS New Jersey</div>
+          <p class="kurator-text">Septembra 1983 je USS New Jersey izstrelila 281 granat na Libanon. Vsaka granata: 2 metra, 780 kg. Natanko toliko kot Volkswagen hrošč. Avto ni razstavni objekt, je nadomestek za granato, ki je ustvarila 10-metrski krater pred hišo Raadove družine in ni eksplodirala.</p>
+        </div>
+
+        <div class="qr-block">
+          <div class="qr-scanner" onclick="scanQR(this,'qr-reveal-1')">
+            <div class="qr-frame">
+              <div class="qr-corner tl"></div><div class="qr-corner tr"></div>
+              <div class="qr-corner bl"></div><div class="qr-corner br"></div>
+              <div class="qr-scan-line"></div>
+              <div class="qr-dot-grid"><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div></div>
+            </div>
+            <p class="caption" style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;margin:0">Skeniraj QR oznako v sobi</p>
+          </div>
+          <div class="qr-reveal" id="qr-reveal-1">
+            <div style="font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple);margin-bottom:6px">↳ Kontekst odklenjen</div>
+            <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;font-style:italic">Na eni od granat je Raadov bratranec našel napis: "Are you out of breath yet?" Tradicija pisanja na granate sega v 1. svetovno vojno. Raad ladje nikoli ne pokaže direktno.</p>
+          </div>
+        </div>
+
+        <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
+          Septembra 1983 je USS New Jersey izstrelila 281 granat na Libanon. Granata: 2 metra dolga, 780 kg, enako kot Volkswagen hrošč. Avto v galeriji ni razstavni objekt. Je nadomestek za granato, ki je ustvarila krater pred hišo Raadove družine.
+        </p>
+        <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
+          Kolaži združujejo naslovnice revij iz leta 1983, izrezane v obliki profila ladje New Jersey. Raad pripoveduje o fascinaciji z ladjo, ki je uničevala soseske in hkrati postala medijska podoba.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="interaction-box">
+          <div style="margin-bottom:14px">
+            <div class="label" style="color:var(--amber);margin-bottom:8px">↳ INTERAKCIJA — NAPIŠI SPOROČILO NA GRANATO</div>
+            <p class="display-italic" style="font-size:18px;color:var(--text);line-height:1.4">
+              <em>Vojaki so pisali na granate.<br>Ti bi napisal kaj?</em>
+            </p>
+            <p class="caption" style="margin-top:8px;font-style:italic;margin-bottom:14px">
+              Od 1. svetovne vojne naprej vojska piše sporočila na granate. Tradicija, ki normalizira nasilje z jezikom.
+            </p>
+            <textarea id="granata-input" placeholder="Napiši sporočilo..."
+              style="width:100%;background:var(--surface3);border:1px solid var(--border);color:var(--text);font-family:var(--serif);font-size:13px;padding:10px;border-radius:2px;resize:none;height:60px;outline:none;margin-bottom:10px"></textarea>
+            <button class="choice-btn" onclick="transformMessage()" style="width:100%;justify-content:center">IZSTRELI SPOROČILO →</button>
+            <div id="granata-result" style="display:none;margin-top:12px;padding:12px;background:rgba(200,169,110,0.05);border:1px solid var(--border-gold);border-radius:2px">
+              <div class="label" style="color:var(--gold);margin-bottom:6px">↳ SISTEM JE TRANSFORMIRAL TVOJE SPOROČILO</div>
+              <p id="granata-transformed" style="font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text-dim);line-height:1.6"></p>
+              <p style="font-size:10px;color:var(--text-faint);margin-top:8px">Sporočilo je izginilo. Ostane samo krater.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;padding:14px;background:var(--surface);border-left:2px solid var(--gold-dim);border-radius:0 2px 2px 0">
+          <p class="caption" style="font-style:italic;line-height:1.6">
+            »V arhivu Atlas Group ni dokumenta, ki bi bil popolnoma resničen. Ni dokumenta, ki bi bil popolnoma fiktiven.«<br>
+            <span style="color:var(--gold-dim);margin-top:4px;display:block">— Walid Raad</span>
+          </p>
+        </div>
+
+        <button class="btn" style="margin-top:20px" onclick="completeRoom(1)">Nadaljuj v Sobo 02 →</button>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-back" onclick="goTo('screen-map')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Sobe
+      </button>
+      <span class="nav-title">01 / USS New Jersey</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN: SOBA 02 — PALETE / VW HROŠČ
+  ══════════════════════════════════════════════ -->
+  <div class="screen" id="screen-room2" style="padding-top:44px">
+    <div class="screen-content">
+      <div style="padding:20px 24px 30px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+          <span class="mono-sm">SOBA 02</span>
+          <div style="flex:1;height:1px;background:var(--border)"></div>
+        </div>
+        <h2 class="display" style="font-size:28px;margin-bottom:6px">Nestanovitna slapova</h2>
+        <p class="caption" style="font-family:var(--serif);font-style:italic;margin-bottom:4px;color:var(--text-dim)">Slap in Rože · Politična narava · Sever Libanona</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px">
+          <span class="tag">NARAVA</span><span class="tag">POLITIKA</span><span class="tag">ARHIV</span>
+        </div>
+
+        <div class="room-img" style="margin-bottom:20px">
+          <div class="room-img-inner">
+            <p class="caption" style="text-align:center;padding:0 20px;font-style:italic">
+              Nestanovitni slapovi, preimenovani po zaveznikih in voditeljih
+            </p>
+          </div>
+        </div>
+
+        <div class="kurator-block">
+          <div class="kurator-head">Kurator · Nestanovitna slapova</div>
+          <p class="kurator-text">Dva slapova na severu Libanona sta bila večkrat preimenovana: najprej po Titu, nato po Miloševiću, danes po šejku Zayedu. Lokalni prebivalci jim pravijo Nestanovitni slapovi, ker nihče ne more slediti spremembam imen. Politika kolonizira celo naravo.</p>
+        </div>
+
+        <div class="qr-block">
+          <div class="qr-scanner" onclick="scanQR(this,'qr-reveal-2')">
+            <div class="qr-frame"><div class="qr-corner tl"></div><div class="qr-corner tr"></div><div class="qr-corner bl"></div><div class="qr-corner br"></div><div class="qr-scan-line"></div><div class="qr-dot-grid"><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div></div></div>
+            <p class="caption" style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;margin:0">Skeniraj QR oznako v sobi</p>
+          </div>
+          <div class="qr-reveal" id="qr-reveal-2">
+            <div style="font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple);margin-bottom:6px">↳ Kontekst odklenjen</div>
+            <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;font-style:italic">Ob slapovih visijo kolaži: obrazi generalov in voditeljev, obdani s cvetlicami. Obveščevalni biro je najel botaničarko, ki je vsakemu dodelila kodno ime rože.</p>
+          </div>
+        </div>
+
+        <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
+          V času libanonske državljanske vojne je bila regija pod nadzorom milice, ki je naravne vire uporabljala za izražanje hvaležnosti zaveznikom. Slapovi so bili poimenovani po Titu, Miloševiću, danes po šejku Zayedu. <em>Nestanovitni slapovi</em>, ker nihče ne more slediti.
+        </p>
+        <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
+          Obveščevalni biro je najel botaničarko iz Bejruta, da je vsakemu generalu in voditelju dodelila kodno ime rože. Kolaži združijo obraze in cvetlice, naravo in propagando.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="interaction-box">
+          <div style="margin-bottom:16px">
+            <div class="label" style="color:var(--teal);margin-bottom:8px">↳ INTERAKCIJA — POIMENUJ SLAP</div>
+            <p class="display-italic" style="font-size:18px;color:var(--text);line-height:1.4">
+              <em>Slap nima stalnega imena.<br>Ti ga poimenuj.</em>
+            </p>
+            <p class="caption" style="margin-top:8px;font-style:italic;margin-bottom:14px">Vsako ime spremeni pokrajino. Politika kolonizira naravo.</p>
+            <input id="slap-input" placeholder="Vpiši lastno ime..."
+              style="width:100%;background:var(--surface3);border:1px solid var(--border);color:var(--text);font-family:var(--serif);font-size:13px;padding:10px;border-radius:2px;outline:none;margin-bottom:10px">
+          </div>
+
+          <div class="choice-grid">
+            <button class="choice-btn" onclick="nameWaterfall('tito')">JOSIP BROZ TITO</button>
+            <button class="choice-btn" onclick="nameWaterfall('milosevic')">S. MILOŠEVIĆ</button>
+            <button class="choice-btn" onclick="nameWaterfall('zayed')">ŠEJK ZAYED</button>
+            <button class="choice-btn" onclick="nameWaterfall('custom')">LASTNO IME →</button>
+          </div>
+          <div id="slap-result" style="display:none;margin-top:12px;padding:12px;background:rgba(42,155,138,0.05);border:1px solid var(--teal-dim);border-radius:2px">
+            <div class="label" style="color:var(--teal);margin-bottom:6px">↳ POKRAJINA SE JE SPREMENILA</div>
+            <p id="slap-feedback" style="font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text-dim);line-height:1.6"></p>
+            <p style="font-size:10px;color:var(--text-faint);margin-top:6px">Čez čas bo nekdo ime spremenil spet.</p>
+          </div>
+        </div>
+
+        <button class="btn" style="margin-top:20px" onclick="completeRoom(2)">Nadaljuj v Sobo 03 →</button>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-back" onclick="goTo('screen-map')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Sobe
+      </button>
+      <span class="nav-title">02 / Nestanovitna slapova</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN: SOBA 03 — V SKULPTURE
+  ══════════════════════════════════════════════ -->
+  <div class="screen" id="screen-room3" style="padding-top:44px">
+    <div class="screen-content">
+      <div style="padding:20px 24px 30px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+          <span class="mono-sm">SOBA 03</span>
+          <div style="flex:1;height:1px;background:var(--border)"></div>
+        </div>
+        <h2 class="display" style="font-size:28px;margin-bottom:6px">5 palet</h2>
+        <p class="caption" style="font-family:var(--serif);font-style:italic;margin-bottom:4px;color:var(--text-dim)">Ljubljana 1992 · Orožje ali umetnost? · Museum of Mortal Guilt</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px">
+          <span class="tag">PALETE</span><span class="tag">INSTITUCIJA</span><span class="tag">LASTNIŠTVO</span>
+        </div>
+
+        <div class="room-img" style="margin-bottom:20px">
+          <div class="room-img-inner" style="gap:8px;display:flex;align-items:flex-end;justify-content:center;padding:0 30px">
+            <!-- Stylized figure silhouettes -->
+            <div style="width:2px;height:90px;background:rgba(232,228,212,0.08);border-radius:1px"></div>
+            <div style="width:2px;height:110px;background:rgba(232,228,212,0.12);border-radius:1px"></div>
+            <div style="width:2px;height:70px;background:rgba(232,228,212,0.06);border-radius:1px"></div>
+            <div style="width:2px;height:130px;background:rgba(232,228,212,0.15);border-radius:1px"></div>
+            <div style="width:2px;height:80px;background:rgba(232,228,212,0.09);border-radius:1px"></div>
+          </div>
+        </div>
+
+        <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
+          Leta 1992 so slovenski vojaki v skladišču na obrobju Ljubljane odprli pošiljko orožja iz libanonske državljanske vojne in našli 5 palet s slikami. Dela so kopije izgubljenih mojstrovin Bližnjega vzhoda. Slovenija jih je hotela vrniti, odziv matičnih držav je bil posmeh.
+        </p>
+
+        <div class="kurator-block">
+          <div class="kurator-head">Kurator · Palete iz Libanona</div>
+          <p class="kurator-text">Po Taifskem sporazumu (1991) so milice razprodale orožje. Del pošiljk je potoval na Hrvaško in v Slovenijo. Ko so slovenski vojaki odprli palete, so našli slike. Libanon je ponudbo za vrnitev zavrnil. Raad sprašuje: zakaj?</p>
+        </div>
+
+        <div class="qr-block">
+          <div class="qr-scanner" onclick="scanQR(this,'qr-reveal-3')">
+            <div class="qr-frame"><div class="qr-corner tl"></div><div class="qr-corner tr"></div><div class="qr-corner bl"></div><div class="qr-corner br"></div><div class="qr-scan-line"></div><div class="qr-dot-grid"><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div></div></div>
+            <p class="caption" style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;margin:0">Skeniraj QR oznako v sobi</p>
+          </div>
+          <div class="qr-reveal" id="qr-reveal-3">
+            <div style="font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple);margin-bottom:6px">↳ Kontekst odklenjen</div>
+            <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;font-style:italic">V skulpture: kolaži iz fotografij v arhivu Moderne galerije, prazni prostori z rdečo zaveso, razstave brez umetnin, samo kavlji, slike brez del, le njihove sence.</p>
+          </div>
+        </div>
+
+        <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
+          Raad razlaga: libanonska vojna je bila tako travmatična, da se Libanon ne more vrniti k modernizmu in napredku. Ta umetnost pri njih nima več funkcije. Za zahod pa ima funkcijo eksotike.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="interaction-box">
+          <div style="margin-bottom:14px">
+            <div class="label" style="color:var(--teal);margin-bottom:8px">↳ INTERAKCIJA — ODLOČI, KAM DELO PRIPADA</div>
+            <p class="display-italic" style="font-size:18px;color:var(--text);line-height:1.4">
+              <em>Slika je preživela vojno in pot v Slovenijo. Kam zdaj?</em>
+            </p>
+            <p class="caption" style="margin-top:8px;font-style:italic;margin-bottom:14px">Ni pravilnega odgovora. Vsaka izbira nekaj izbriše.</p>
+          </div>
+          <div class="choice-grid">
+            <button class="choice-btn" onclick="choosePalette('libanon')">LIBANON<br><span style="font-size:9px;opacity:0.6">KJE JE NASTALA</span></button>
+            <button class="choice-btn" onclick="choosePalette('slovenija')">SLOVENIJA<br><span style="font-size:9px;opacity:0.6">KJER JE ZDAJ</span></button>
+            <button class="choice-btn" onclick="choosePalette('skladisce')">SKLADIŠČE<br><span style="font-size:9px;opacity:0.6">V POZABO</span></button>
+            <button class="choice-btn" onclick="choosePalette('nikamor')">NIKAMOR<br><span style="font-size:9px;opacity:0.6">BREZ LASTNIKA</span></button>
+            <button class="choice-btn" onclick="choosePalette('zasebni')" style="grid-column:span 2">ZASEBNI ZBIRATELJ<br><span style="font-size:9px;opacity:0.6">NEDOSTOPNO</span></button>
+            <button class="choice-btn" onclick="choosePalette('internet')" style="grid-column:span 2;border-color:var(--purple-dim);color:var(--purple)">INTERNET<br><span style="font-size:9px;opacity:0.6">VSEM. NIKOMUR.</span></button>
+          </div>
+          <div id="palette-result" style="display:none;margin-top:12px;padding:12px;background:rgba(200,169,110,0.05);border:1px solid var(--border-gold);border-radius:2px;font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text-dim);line-height:1.6"></div>
+        </div>
+
+        <button class="btn" style="margin-top:20px" onclick="completeRoom(3)">Nadaljuj v Sobo 04 →</button>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-back" onclick="goTo('screen-map')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Sobe
+      </button>
+      <span class="nav-title">03 / 5 palet</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN: SOBA 04 — VIZITKE & STAVBA
+  ══════════════════════════════════════════════ -->
+  <div class="screen" id="screen-room4" style="padding-top:44px">
+    <div class="screen-content">
+      <div style="padding:20px 24px 30px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+          <span class="mono-sm">SOBA 04</span>
+          <div style="flex:1;height:1px;background:var(--border)"></div>
+        </div>
+        <h2 class="display" style="font-size:28px;margin-bottom:6px">Solidere · Beirut</h2>
+        <p class="caption" style="font-family:var(--serif);font-style:italic;margin-bottom:4px;color:var(--text-dim)">Rekonstrukcija = novo nasilje · 1994–1997</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px">
+          <span class="tag">SPOMIN</span><span class="tag">ARHITEKTURA</span><span class="tag">NASILJE</span>
+        </div>
+
+        <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
+          Po Taifskem sporazumu (1991) je Solidere dobilo nalogo rekonstrukcije Beiruta. V 4 letih so z eksplozivi porušili 3x več stavb, kot jih je uničila 15-letna vojna. Z ruševinami so nasuli nove otoke ob obali za luksuzna stanovanja. Stanovalci so bili prisilno izseljeni.
+        </p>
+
+        <div class="kurator-block">
+          <div class="kurator-head">Kurator · Solidere</div>
+          <p class="kurator-text">Po Taifskem sporazumu je podjetje Solidere dobilo proste roke za rekonstrukcijo Beiruta. Ruševine so nasuli v nove otoke ob obali, danes luksuzna stanovanja. Rekonstrukcija ni bila konec nasilja, ampak njegova nova oblika.</p>
+        </div>
+
+        <div class="qr-block">
+          <div class="qr-scanner" onclick="scanQR(this,'qr-reveal-4')">
+            <div class="qr-frame"><div class="qr-corner tl"></div><div class="qr-corner tr"></div><div class="qr-corner bl"></div><div class="qr-corner br"></div><div class="qr-scan-line"></div><div class="qr-dot-grid"><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div></div></div>
+            <p class="caption" style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;margin:0">Skeniraj QR oznako v sobi</p>
+          </div>
+          <div class="qr-reveal" id="qr-reveal-4">
+            <div style="font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple);margin-bottom:6px">↳ Kontekst odklenjen</div>
+            <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;font-style:italic">Stanovalci, ki so izgubili domove, pripovedujejo: tam kjer stojijo novi nebotičniki, oni še vedno vidijo stare stavbe. Travmatični spomin kot arhitekturno strahovanje.</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="interaction-box" style="margin-bottom:16px">
+          <div style="margin-bottom:14px">
+            <div class="label" style="color:var(--gold);margin-bottom:8px">↳ INTERAKCIJA — OBNOVI BEIRUT</div>
+            <p class="display-italic" style="font-size:18px;color:var(--text);line-height:1.4">
+              <em>Vsaka odločitev nekaj izbriše.<br>Ni moralno čiste rešitve.</em>
+            </p>
+            <p class="caption" style="margin-top:8px;font-style:italic;margin-bottom:14px">Solidere ni imelo načrta. Bila je ena velika improvizacija.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="choice-btn" onclick="chooseBeirut('ohrani')" style="text-align:left">OHRANI STARO STAVBO<br><span style="font-size:10px;color:var(--text-faint)">Izgine infrastruktura mesta</span></button>
+            <button class="choice-btn" onclick="chooseBeirut('zgradi')" style="text-align:left">ZGRADI NOVO STAVBO<br><span style="font-size:10px;color:var(--text-faint)">Izginejo stanovalci in njihova zgodba</span></button>
+            <button class="choice-btn" onclick="chooseBeirut('luksuz')" style="text-align:left">LUKSUZNI KOMPLEKS<br><span style="font-size:10px;color:var(--text-faint)">Izgine zgodovina četrti</span></button>
+            <button class="choice-btn" onclick="chooseBeirut('rusevine')" style="text-align:left">PUSTI RUŠEVINE<br><span style="font-size:10px;color:var(--text-faint)">Mesto stagnira</span></button>
+          </div>
+          <div id="beirut-result" style="display:none;margin-top:12px;padding:12px;background:rgba(200,169,110,0.05);border:1px solid var(--border-gold);border-radius:2px;font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text-dim);line-height:1.6"></div>
+        </div>
+
+        <button class="btn" style="margin-top:20px" onclick="completeRoom(4)">Nadaljuj v Sobo 05 →</button>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-back" onclick="goTo('screen-map')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Sobe
+      </button>
+      <span class="nav-title">04 / Solidere</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN: SOBA 05 — MUSEUM OF MORTAL GUILT
+  ══════════════════════════════════════════════ -->
+  <div class="screen" id="screen-room5" style="padding-top:44px">
+    <div class="screen-content">
+      <div style="padding:20px 24px 30px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+        <span class="mono-sm">SOBA 05</span>
+          <div style="flex:1;height:1px;background:var(--border)"></div>
+        </div>
+        <h2 class="display" style="font-size:26px;margin-bottom:6px">Museum of Mortal Guilt</h2>
+        <p class="caption" style="font-family:var(--serif);font-style:italic;margin-bottom:4px;color:var(--text-dim)">Dvojne noge · Napisi na stenah · Dezorientacija</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px">
+          <span class="tag">INSTITUCIJA</span><span class="tag">MUZEJ</span><span class="tag">NAPISI</span>
+        </div>
+
+        <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
+          Muzej moderne umetnosti v Bejrutu se je zaprl po dveh tednih (2004). Raad je kustosom sledil na poti v iskanju novega modela: v Gvatemalo, Kanado, Belgijo in Slovenijo. V tej sobi so prototipi z dvojnimi nogami in napisi, najdeni na stenah med prenovo.
+        </p>
+
+        <div class="kurator-block">
+          <div class="kurator-head">Kurator · Museum of Mortal Guilt</div>
+          <p class="kurator-text">Po prenovi Moderne galerije je hišnik podvojil noge eksponatov, za ziher, ker se ni orientiral. Dezorientacija kot metoda: predmet ima svojo senco, svojo protezo, svojo drugo verzijo.</p>
+        </div>
+
+        <div class="qr-block">
+          <div class="qr-scanner" onclick="scanQR(this,'qr-reveal-5')">
+            <div class="qr-frame"><div class="qr-corner tl"></div><div class="qr-corner tr"></div><div class="qr-corner bl"></div><div class="qr-corner br"></div><div class="qr-scan-line"></div><div class="qr-dot-grid"><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div><div class="qr-dot"></div></div></div>
+            <p class="caption" style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;margin:0">Skeniraj QR oznako v sobi</p>
+          </div>
+          <div class="qr-reveal" id="qr-reveal-5">
+            <div style="font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple);margin-bottom:6px">↳ Kontekst odklenjen</div>
+            <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;font-style:italic">Med prenovo Moderne galerije so na stenah našli napise. Raad jih razstavlja skupaj s prototipi, brez hierarhije med dokumentom in napako, med arhivom in grafitom.</p>
+          </div>
+        </div>
+
+        <!-- Guilt figure -->
+        <div style="margin-bottom:20px;background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:20px;text-align:center">
+          <div class="label" style="margin-bottom:14px">Prototip dvojnih nog</div>
+          <div class="guilt-figure">
+            <div class="head" id="g-head"></div>
+            <div class="torso" id="g-torso"></div>
+            <div class="legs-container">
+              <div class="leg" id="g-leg1"></div>
+              <div class="leg" id="g-leg2"></div>
+              <div class="leg" id="g-leg3" style="opacity:0.4;transform:translateX(-6px)"></div>
+              <div class="leg" id="g-leg4" style="opacity:0.4;transform:translateX(6px)"></div>
+            </div>
+          </div>
+          <p class="caption" style="font-style:italic;margin-top:8px">Vsak predmet v zbirki ima svojo senco in svojo resnico.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="interaction-box" id="final-question">
+          <div class="label" style="color:var(--amber);margin-bottom:8px">↳ INTERAKCIJA — NAPIS NA STENI</div>
+          <p class="display-italic" style="font-size:18px;color:var(--text);line-height:1.4">
+            <em>Med prenovo so na stenah<br>našli napise. Kateri te zadene?</em>
+          </p>
+          <p class="caption" style="margin-top:8px;font-style:italic;margin-bottom:14px">Vsaka institucija skriva tisto, kar je hotela pozabiti.</p>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="choice-btn" onclick="chooseWall('a')" style="text-align:left;font-style:italic;font-family:var(--serif);font-size:13px">"Vsaka podobnost je le in zgolj naključje."</button>
+            <button class="choice-btn" onclick="chooseWall('b')" style="text-align:left;font-style:italic;font-family:var(--serif);font-size:13px">"Arhiv ni spomin. Je njegova proteza."</button>
+            <button class="choice-btn" onclick="chooseWall('c')" style="text-align:left;font-style:italic;font-family:var(--serif);font-size:13px">"Resnica ne obstaja, obstaja samo njen namen."</button>
+            <button class="choice-btn" onclick="chooseWall('d')" style="text-align:left;font-style:italic;font-family:var(--serif);font-size:13px">"Rekonstrukcija je novo nasilje."</button>
+          </div>
+          <div id="wall-result" style="display:none;margin-top:12px;padding:12px;background:rgba(200,169,110,0.05);border:1px solid var(--border-gold);border-radius:2px;font-family:var(--serif);font-size:12px;font-style:italic;color:var(--text-dim);line-height:1.7"></div>
+          <button class="btn btn-primary" style="margin-top:20px" onclick="completeRoom(5)">Zaključi ogled ✓</button>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-back" onclick="goTo('screen-map')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Sobe
+      </button>
+      <span class="nav-title">05 / Museum of Mortal Guilt</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN: END / THANKS
+  ══════════════════════════════════════════════ -->
+  <div class="screen" id="screen-end" style="padding-top:44px">
+    <div class="screen-content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;min-height:700px">
+      <div style="text-align:center;max-width:320px">
+        <div class="label" style="margin-bottom:20px;color:var(--gold-dim)">Konec ogleda</div>
+        <h2 class="display-italic" style="font-size:34px;line-height:1.2;margin-bottom:20px">
+          Hvala za<br>(ne)hvaležnost.
+        </h2>
+        <div style="width:40px;height:1px;background:var(--border-gold);margin:0 auto 20px"></div>
+        <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:28px;font-style:italic">
+          Walid Raad nam je pokazal, da vsak arhiv laga — in da v tej laži tiči edina resnica, ki jo imamo o preteklosti.
+        </p>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:3px;padding:16px;margin-bottom:28px;text-align:left">
+          <div class="label" style="margin-bottom:8px">Vaš ogled</div>
+          <div id="end-stats"></div>
+        </div>
+        <button class="btn btn-primary" onclick="goTo('screen-map')" style="margin-bottom:10px">Ponovi ogled</button>
+        <button class="btn btn-ghost" onclick="goTo('screen-splash')">Začetek</button>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-back" onclick="goTo('screen-map')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Sobe
+      </button>
+      <span class="nav-title">Festival (ne)hvaležnosti</span>
+    </div>
+  </div>
+
+</div><!-- /app-shell -->
+<script>
+// ── STATE ─────────────────────────────────────────────
+const state = {
+  mode: 'teal',
+  visited: new Set(),
+  choices: {}
+};
+
+// ── CLOCK ─────────────────────────────────────────────
+function updateClock() {
+  const now = new Date();
+  const h = now.getHours().toString().padStart(2,'0');
+  const m = now.getMinutes().toString().padStart(2,'0');
+  document.getElementById('clock').textContent = `${h}:${m}`;
+}
+updateClock();
+setInterval(updateClock, 30000);
+
+// ── MODE SELECTION ─────────────────────────────────────
+const modeLabels = { teal:'Voden ogled', amber:'Šolski ogled', purple:'Samostojen ogled' };
+const modeColors = { teal:'var(--teal)', amber:'var(--amber)', purple:'var(--purple)' };
+
+function selectMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('mode-' + mode).classList.add('active');
+  applyModeClass();
+}
+
+// ── NAVIGATION ─────────────────────────────────────────
+let currentScreen = 'screen-splash';
+
+function goTo(screenId) {
+  const prev = document.getElementById(currentScreen);
+  const next = document.getElementById(screenId);
+  if (!next || screenId === currentScreen) return;
+  prev.classList.remove('active');
+  prev.classList.add('exit-left');
+  setTimeout(() => { prev.classList.remove('exit-left'); }, 400);
+  next.classList.add('active');
+  currentScreen = screenId;
+  // Update map mode info
+  if (screenId === 'screen-map') {
+    const dot = document.getElementById('map-mode-dot');
+    const label = document.getElementById('map-mode-label');
+    const color = modeColors[state.mode];
+    dot.style.background = color;
+    label.textContent = modeLabels[state.mode];
+    updateProgressUI();
+  }
+  // Scroll to top
+  next.querySelector('.screen-content') && (next.querySelector('.screen-content').scrollTop = 0);
+  applyModeClass();
+  if(screenId==='screen-onboard'){
+    onboardStep=0;
+    document.querySelectorAll('.onboard-step').forEach(function(s,i){s.classList.toggle('active',i===0);});
+    document.querySelectorAll('.step-dot').forEach(function(d,i){d.classList.toggle('active',i===0);});
+    var btn2=document.getElementById('onboard-next-btn');
+    if(btn2) btn2.textContent='Naprej →';
+  }
+}
+
+function goToRoom(num) {
+  goTo('screen-room' + num);
+}
+
+// ── PROGRESS ───────────────────────────────────────────
+function updateProgressUI() {
+  const n = state.visited.size;
+  document.getElementById('progress-label').textContent = `${n} / 5 sob`;
+  document.getElementById('progress-fill').style.width = `${(n/5)*100}%`;
+  // Status dots
+  for (let i = 1; i <= 5; i++) {
+    const el = document.getElementById('status-' + i);
+    if (el) el.className = 'room-status' + (state.visited.has(i) ? ' visited' : '');
+  }
+}
+
+function completeRoom(num) {
+  state.visited.add(num);
+  if (num < 5) {
+    goToRoom(num + 1);
+  } else {
+    buildEndStats();
+    goTo('screen-end');
+  }
+}
+
+function buildEndStats() {
+  const el = document.getElementById('end-stats');
+  const modeColor = modeColors[state.mode];
+  const rows = [
+    ['Način ogleda', `<span style="color:${modeColor}">${modeLabels[state.mode]}</span>`],
+    ['Obiskanih sob', `${state.visited.size} / 5`],
+  ];
+  if (state.choices.flower) rows.push(['Ime slapu', state.choices.flower]);
+  if (state.choices.place) rows.push(['Dom umetnine', state.choices.place]);
+  if (state.choices.final) rows.push(['Napis na steni', state.choices.final]);
+  el.innerHTML = rows.map(([k,v]) => `
+    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px">
+      <span style="color:var(--text-dim)">${k}</span>
+      <span style="color:var(--text)">${v}</span>
+    </div>
+  `).join('');
+}
+
+// ── SOBA 01: FLOWER CHOICE ─────────────────────────────
+const flowerResponses = {
+  'Rdeča vrtnica': 'Klasična gesta. Vrtnica je bila v vojnih fotografijah simbol, ki so ga upali pokazati kameram. Raad bi verjetno rekel: *pričakovano.*',
+  'Bel nageljn': 'V Libanonu so beli cvetovi žalovalni. Izbrali ste žalovanje nad tem, kar je storil — ali nad tem, kar mu je bilo storjeno?',
+  'Rumeni kodolovec': 'Rumena barva v arabski tradiciji nosi dvoumnost. Niti obsodba niti sprava. Morda ravno to.',
+  'Beli lotos': 'Pozaba kot milost. Fadva Hasun je upala, da bodo cvetlični portreti presegli politiko. Morda ste izbrali isto naivnost.',
+  'Trnasta akacija': 'Trnje. Ne vrtnica, ne žalujoč nageljn — ampak spomin, ki pika tistega, ki se ga dotakne. Raad bi to razumel.',
+  'Suh Čičerkov': 'Suho. Brez barve, brez simbola. To je morda najpoštenejši odgovor — odmiranje brez pretenzij lepote.'
+};
+
+function chooseSoba1(btn, flower) {
+  document.querySelectorAll('#flower-choices .choice-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state.choices.flower = flower;
+  const r = document.getElementById('flower-response');
+  r.innerHTML = `<em>${flowerResponses[flower]}</em>`;
+  r.classList.add('visible');
+}
+
+// ── SOBA 02: PLACE CHOICE ──────────────────────────────
+const placeResponses = {
+  'Libanon': 'Vrniti jo v Libanon pomeni verjeti, da lokacija določa identiteto umetnosti. Toda Libanon, ki ga slika pozna, ne obstaja več.',
+  'Slovenija': 'Ljubljana je postala novi dom. Toda ali muzej razstavi umetnino ali jo aretira? Raad tega vprašanja ne razrešuje.',
+  'Skladišče': 'V varnosti. Nevidno. Morda je to edini prostor, kjer umetnost ni instrument politike — a ali obstaja umetnost, ki je nihče ne vidi?',
+  'Nikamor': 'Radikalen odgovor. Nekatera dela nosijo toliko zgodovine, da vsako lastništvo postane nasilje. Toda brez prostora izginejo.',
+  'Zasebni zbiratelj': 'Ste izbrali anonimnost nad dosegljivostjo. Slika preživi, a samo en par oči jo kdaj pogleda. Je to varstvo ali izginotje?',
+  'Internet': 'Vsem. Brez fizičnega prostora, brez skrbnika, brez ključa. Raad je postavil arhiv na internet — in ugotovil, da ga ima prav tako v lasti nihče in vsi.'
+};
+
+function chooseSoba2(btn, place) {
+  document.querySelectorAll('#place-choices .choice-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state.choices.place = place;
+  const r = document.getElementById('place-response');
+  r.innerHTML = `<em>${placeResponses[place]}</em>`;
+  r.classList.add('visible');
+}
+
+// ── SOBA 03: LIGHT SLIDER ─────────────────────────────
+const canvas = document.getElementById('light-canvas') || {innerHTML:'',appendChild:function(){}};
+const figures = [
+  { x: 0.2, baseH: 70 }, { x: 0.4, baseH: 90 },
+  { x: 0.6, baseH: 80 }, { x: 0.8, baseH: 100 }
+];
+
+function renderFigures(lightX) {
+  canvas.innerHTML = '';
+  figures.forEach(fig => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'light-figure';
+    wrapper.style.left = (fig.x * 100) + '%';
+    const body = document.createElement('div');
+    body.className = 'figure-body';
+    body.style.height = fig.baseH + 'px';
+    // Shadow
+    const diff = (lightX / 100) - fig.x;
+    const angle = Math.atan2(-diff, 0.15) * (180 / Math.PI);
+    const shadowLen = Math.min(Math.abs(diff) * 120 + 15, 90);
+    const shadow = document.createElement('div');
+    shadow.className = 'figure-shadow';
+    shadow.style.width = '3px';
+    shadow.style.height = shadowLen + 'px';
+    shadow.style.transform = `rotate(${angle}deg)`;
+    shadow.style.opacity = Math.min(0.6, 0.15 + Math.abs(diff));
+    body.appendChild(shadow);
+    wrapper.appendChild(body);
+    // Head dot
+    const head = document.createElement('div');
+    head.style.cssText = 'width:6px;height:6px;border-radius:50%;background:rgba(232,228,212,0.15);margin-bottom:2px';
+    wrapper.appendChild(head);
+    canvas.appendChild(wrapper);
+  });
+}
+
+const lightMessages = [
+  { range: [0, 20], text: 'Svetloba pada od leve. Sence so dolge, raztegnjene — kot spomin, ki traja predolgo.' },
+  { range: [20, 40], text: 'Figure se začnejo gibati. Vsaka senca kaže v drugo smer — vsaka figura ima svojo resnico.' },
+  { range: [40, 60], text: 'Svetloba je na sredini. Figure stojijo brez sence — ali brez preteklosti?' },
+  { range: [60, 80], text: 'Sence padajo desno. Raad je rekel: »Nekatera dela so nastala preden sem jih naredil.«' },
+  { range: [80, 101], text: 'Svetloba je skrajno desno. Figure izginejo v temo — ostanejo samo sence.' }
+];
+
+function updateLight(val) {
+  renderFigures(parseInt(val));
+  const msg = lightMessages.find(m => val >= m.range[0] && val < m.range[1]);
+  if (msg) {
+    const el = document.getElementById('light-message');
+    el.innerHTML = `<em>${msg.text}</em>`;
+    el.classList.add('visible');
+  }
+}
+// Initialize
+if(document.getElementById('light-canvas')) renderFigures(50);
+
+const timeResponses = {
+  'da': 'Raad bi se strinjal. Atlas Group je arhiv del, ki nikoli niso nastala — a so vseeno spremenila zgodovino.',
+  'ne': 'Morda. Toda kaj storimo s senco, ki jo kažeta slika, ki še ni bila naslikana?',
+  'ne vem': 'To je edini pošten odgovor. Raad ne daje rešitev — samo vprašanja, ki ostanejo.'
+};
+
+function answerTime(btn, ans) {
+  document.querySelectorAll('#time-question-box .choice-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const r = document.getElementById('time-response');
+  r.innerHTML = `<em>${timeResponses[ans]}</em>`;
+  r.classList.add('visible');
+}
+
+// ── SOBA 04: RESTORE SLIDER ───────────────────────────
+let archiveFlipped = false, archiveFlipped2 = false;
+
+function updateRestore(val) {
+  const v = parseInt(val);
+  document.getElementById('restore-val').textContent = v + '%';
+  // Card opacity effects
+  const name = document.getElementById('card-name');
+  const title = document.getElementById('card-title');
+  const damage = document.getElementById('card-damage');
+  // Damage layer
+  const damageOpacity = Math.max(0, 1 - v/80);
+  damage.style.cssText = `position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(
+      ${v * 1.3}deg,
+      rgba(200,169,110,${damageOpacity * 0.04}) 0px, rgba(200,169,110,${damageOpacity*0.04}) 1px,
+      transparent 1px, transparent ${6 + v * 0.1}px
+    );`;
+  // At 75%+, name fades
+  if (v >= 75) {
+    const fade = Math.min(1, (v - 75) / 20);
+    name.style.opacity = 1 - fade;
+    title.style.opacity = 1 - fade;
+    const r = document.getElementById('restore-response');
+    if (v >= 85) {
+      r.innerHTML = `<em>Pri ${v}% restavracije ste izbrisali vse sledi. Vizitka je čista — in popolnoma prazna. Raad iz arhiva ni izginil, ker je bil kontaminiran. Izginil je, ker ste ga vi restavrirali.</em>`;
+      r.classList.add('visible');
+    } else if (v >= 75) {
+      r.innerHTML = `<em>Začenjate izginevati iz arhiva...</em>`;
+      r.classList.add('visible');
+    }
+  } else {
+    name.style.opacity = 1;
+    title.style.opacity = 1;
+    document.getElementById('restore-response').classList.remove('visible');
+  }
+}
+
+function flipArchive(el) {
+  archiveFlipped = !archiveFlipped;
+  const msg = document.getElementById('archive-msg');
+  if (archiveFlipped) {
+    el.style.borderColor = 'var(--gold)';
+    msg.innerHTML = `<em>»Stavba je bila porušena. Arhiv je ostal.« — Ko so leta 1982 bombardirali Bejrut, so umetniška dela padla skozi luknjo v zgodovini. Raad je to luknjo spremenil v umetniško formo.</em>`;
+    msg.style.display = 'block';
+  } else {
+    el.style.borderColor = 'var(--border)';
+    if (!archiveFlipped2) msg.style.display = 'none';
+  }
+}
+
+function flipArchive2(el) {
+  archiveFlipped2 = !archiveFlipped2;
+  const msg = document.getElementById('archive-msg');
+  if (archiveFlipped2) {
+    el.style.borderColor = 'var(--gold)';
+    msg.innerHTML = `<em>»Vizitka je edini dokaz, da je oseba obstajala.« — V arhivu Atlas Group je Raad zbral vizitke umetnikov in kulturnih delavcev, ki so izginili med libanonsko vojno. Vizitka kot pokopališki kamen.</em>`;
+    msg.style.display = 'block';
+  } else {
+    el.style.borderColor = 'var(--border)';
+    if (!archiveFlipped) msg.style.display = 'none';
+  }
+}
+
+// ── SOBA 05: FINAL QUESTION ───────────────────────────
+const finalResponses = {
+  'razstavo': 'Morda. Toda vse, kar ste videli, so bile reprodukcije travme, ki se je ni mogoče dotakniti. Raad bi rekel: »Dobrodošli v razstavi.«',
+  'rekonstrukcijo': 'Pravilno. Toda kaj je original? Vojna, ki se je ni mogoče reproducirati? Ali arhiv, ki jo nadomesti?',
+  'oboje': 'Walid Raad verjame, da je vsaka razstava hkrati obe stvari. Original ni predmet — je izkušnja, ki se izgubi takoj, ko nanjo pomislimo.',
+  'ne vem': 'To je bil namen razstave. Raad ne želi, da odidete z odgovorom. Želi, da s seboj odnesete vprašanje.'
+};
+
+function chooseFinal(btn, choice) {
+  document.querySelectorAll('#final-choices .final-btn').forEach(b => b.classList.remove('chosen'));
+  btn.classList.add('chosen');
+  state.choices.final = choice;
+  const r = document.getElementById('final-response');
+  r.innerHTML = `<em>${finalResponses[choice]}</em>`;
+  r.classList.add('visible');
+  // Animate guilt figure
+  animateGuiltFigure();
+  // After pause, show completion option
+  setTimeout(() => {
+    const btnEl = document.querySelector('#screen-room5 .btn');
+    if (btnEl) {
+      btnEl.textContent = 'Zaključi ogled ✓';
+      btnEl.style.display = 'block';
+    } else {
+      const newBtn = document.createElement('button');
+      newBtn.className = 'btn btn-primary';
+      newBtn.style.marginTop = '20px';
+      newBtn.textContent = 'Zaključi ogled ✓';
+      newBtn.onclick = () => completeRoom(5);
+      document.getElementById('final-question').after(newBtn);
+    }
+  }, 800);
+}
+
+function animateGuiltFigure() {
+  const legs = ['g-leg1','g-leg2','g-leg3','g-leg4'];
+  legs.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el) {
+      setTimeout(() => {
+        el.style.background = i < 2 ? 'var(--gold-dim)' : 'var(--text-faint)';
+        el.style.opacity = '1';
+      }, i * 150);
+    }
+  });
+}
+
+function transformMessage() {
+  var input = document.getElementById('granata-input');
+  var result = document.getElementById('granata-result');
+  var out = document.getElementById('granata-transformed');
+  if (!input || !result || !out) return;
+  var msg = input.value.trim();
+  if (!msg) { input.style.borderColor='var(--gold)'; return; }
+  input.style.borderColor='var(--border)';
+  var transforms = [
+    function(t){ return t + ' — Are you out of breath yet?'; },
+    function(t){ return 'Dragi ' + (t.split(' ')[0]||'prijatelj') + ', upamo da razumete. Spoštljivo, USS NJ'; },
+    function(t){ return t.toUpperCase() + ' · CLASSIFIED · USS NJ · 1983'; },
+    function(t){ return t.replace(/[aeiouAEIOU]/g,'█'); },
+    function(t){ return '[CENZURIRANO] ' + (t.slice(-15)||'') + ' [CENZURIRANO]'; }
+  ];
+  out.textContent = transforms[Math.floor(Math.random()*transforms.length)](msg);
+  result.style.display='block';
+  input.value='';
+}
+
+function nameWaterfall(choice) {
+  var input = document.getElementById('slap-input');
+  var result = document.getElementById('slap-result');
+  var feedback = document.getElementById('slap-feedback');
+  if (!result || !feedback) return;
+  var name = '';
+  if (choice === 'custom') {
+    name = input ? input.value.trim() : '';
+    if (!name) { if(input) input.style.borderColor='var(--teal)'; return; }
+  } else {
+    var names = {tito:'Josip Broz Tito',milosevic:'Slobodan Milošević',zayed:'Šejk Zayed'};
+    name = names[choice];
+  }
+  state.choices.flower = name;
+  var effects = {
+    tito:'Voda postane modrikasta. V ozadju arhivski govori. Pokrajina je jugoslovanska.',
+    milosevic:'Zvok slapu preglasijo oddaljene eksplozije. Barva vode se rdeči. Ptice umolknejo.',
+    zayed:'Naravni zvok zamenjajo gradbeni stroji. Ob bregu se pojavi luksuz.'
+  };
+  feedback.textContent = effects[choice] || ('Slap zdaj nosi ime: ' + name + '. Pokrajina se prilagodi. Za kako dolgo?');
+  result.style.display='block';
+  document.querySelectorAll('#screen-room2 .choice-btn').forEach(function(b){b.classList.remove('selected');});
+  if(event && event.target) event.target.closest('.choice-btn').classList.add('selected');
+}
+
+function choosePalette(choice) {
+  state.choices.place = choice;
+  var msgs = {
+    libanon:'"To delo tam ne obstaja več." Libanon zavrne vrnitev.',
+    slovenija:'Slovenija ga hrani. Nihče ga ne pride gledat.',
+    skladisce:'V temi čaka. Brez konteksta. Brez gledalca. Brez smisla.',
+    nikamor:'Brez doma. Brez lastnika. Brez smisla lastništva.',
+    zasebni:'Zdaj pripada enemu. Skrito za denarjem.',
+    internet:'Muzej ga zna razstaviti, ne pa razumeti.'
+  };
+  var result = document.getElementById('palette-result');
+  if(result) { result.textContent=msgs[choice]||''; result.style.display='block'; }
+  document.querySelectorAll('#screen-room3 .choice-btn').forEach(function(b){b.classList.remove('selected');});
+  if(event && event.target) event.target.closest('.choice-btn').classList.add('selected');
+}
+
+function chooseBeirut(choice) {
+  state.choices.time = choice;
+  var msgs = {
+    ohrani:'Stara stavba ostane. Ampak mesto ne more funkcionirati. Stanovalci se ne morejo vrniti.',
+    zgradi:'Nova stavba zraste. Stanovalci so prisilno preseljeni ali odkupljeni po nizki ceni.',
+    luksuz:'Nov luksuzni kompleks. Z ruševinami so nasuli nove otoke. Kdo si to privošči?',
+    rusevine:'Ruševine ostanejo. Mesto stagnira. Spomin je ohranjen za ceno prihodnosti.'
+  };
+  var result = document.getElementById('beirut-result');
+  if(result) { result.textContent=msgs[choice]||''; result.style.display='block'; }
+  document.querySelectorAll('#screen-room4 .choice-btn').forEach(function(b){b.classList.remove('selected');});
+  if(event && event.target) event.target.closest('.choice-btn').classList.add('selected');
+}
+
+function chooseWall(choice) {
+  state.choices.final = choice;
+  var contexts = {
+    a:'Napis so našli za radiatorjem v hodniku Moderne galerije. Nihče ne ve, kdo ga je napisal ali kdaj.',
+    b:'Ta napis je bil najden v arhivistkini pisarni. Pod njim: las in izrezana vizitka.',
+    c:'Napis na steni v depoju. Poleg skladišča del, ki nikoli niso bila razstavljena.',
+    d:'Najden v kleti med prenovo. Tik ob odtoku. Datum: neznano.'
+  };
+  var result = document.getElementById('wall-result');
+  if(result) { result.textContent=contexts[choice]||''; result.style.display='block'; }
+  document.querySelectorAll('#screen-room5 .choice-btn').forEach(function(b){b.classList.remove('selected');});
+  if(event && event.target) event.target.closest('.choice-btn').classList.add('selected');
+}
+
+function scanQR(el,revealId) {
+  var reveal = document.getElementById(revealId);
+  if(!reveal) return;
+  el.style.borderColor='var(--purple)';
+  setTimeout(function(){
+    reveal.classList.add('visible');
+    el.style.borderColor='';
+    var cap=el.querySelector('p');
+    if(cap) cap.textContent='QR koda prebrana ✓';
+  },800);
+}
+
+var onboardStep=0;
+function onboardNext(){
+  var steps=document.querySelectorAll('.onboard-step');
+  var dots=document.querySelectorAll('.step-dot');
+  if(steps[onboardStep]) steps[onboardStep].classList.remove('active');
+  if(dots[onboardStep]) dots[onboardStep].classList.remove('active');
+  onboardStep++;
+  if(onboardStep>=steps.length){goTo('screen-map');onboardStep=0;return;}
+  if(steps[onboardStep]) steps[onboardStep].classList.add('active');
+  if(dots[onboardStep]) dots[onboardStep].classList.add('active');
+  var btn=document.getElementById('onboard-next-btn');
+  if(btn && onboardStep===steps.length-1) btn.textContent='Začni ogled →';
+}
+
+function applyModeClass(){
+  var shell=document.getElementById('app-shell');
+  if(!shell) return;
+  shell.classList.remove('mode-teal-active','mode-amber-active','mode-purple-active');
+  shell.classList.add('mode-'+state.mode+'-active');
+}
+
+applyModeClass();
+
+// ── INIT ─────────────────────────────────────────────
+// Nothing extra needed — all screens init on navigation
+
+</script>
+</body>
+</html>

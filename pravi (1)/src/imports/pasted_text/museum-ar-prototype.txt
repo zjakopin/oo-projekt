@@ -1,0 +1,233 @@
+Create a high-fidelity interactive mobile app prototype in Figma for a hybrid museum experience.
+
+The project is based on a real exhibition: “Walid Raad: Festival (ne)hvaležnosti” at Moderna galerija in Ljubljana. The exhibition has 5 rooms, and the app should guide visitors through all 5 rooms as an interactive mixed-reality museum guide.
+
+IMPORTANT:
+The prompt is written in English, but all UI text inside the app must be in Slovenian.
+
+Project concept:
+Design a mobile app called “Arhiv spomina” or “Arhiv dvoma”. The app connects the physical museum visit with a digital layer. Visitors walk through the real exhibition and use the app to scan QR codes or AR markers placed in each of the 5 rooms. After scanning a marker, they unlock room-specific content, short descriptions, educational questions, visual clues, memory fragments, and interactive tasks.
+
+Target audience:
+The target users are high school students and university students visiting the exhibition as part of an art history, design, sociology, media studies, or contemporary art course. The app should help them understand complex contemporary art through observation, critical thinking, memory-based interaction, and gamification.
+
+Main theme:
+The app should focus on memory, archives, doubt, history, documentation, fiction, and interpretation. Since Walid Raad’s exhibition deals with archives, historical narratives, memory, political context, and the question of what is real or constructed, the app should feel like an investigative archive tool rather than a standard museum audio guide.
+
+Visual style:
+Use a contemporary museum aesthetic.
+The interface should feel minimal, elegant, slightly mysterious, and archival.
+Use dark grey, black, off-white, beige, and one accent color such as deep red or muted orange.
+Use transparent AR overlays, soft shadows, rounded cards, clean typography, and a calm but serious visual tone.
+The app should look suitable for a contemporary art exhibition, not playful like a children’s game.
+
+Core interaction:
+The main interactive element is a memory/archive game.
+In each of the 5 rooms, the visitor scans a QR code or AR marker.
+Each room unlocks one “fragment spomina” or “fragment dvoma”.
+The visitor has to complete a short task in each room.
+At the end, the visitor sees a personal archive made from all collected fragments.
+
+Gamification:
+Include a subtle, educational gamification system:
+- 5 rooms = 5 archive fragments
+- Each completed room unlocks one fragment
+- Progress indicator: “1/5 sob zaključenih”
+- Badges or labels such as “Opazovalec”, “Raziskovalec arhiva”, “Kustos spomina”
+- Final screen: “Tvoj arhiv razstave je zaključen”
+Do not make the game childish. It should feel like an investigative memory-based experience.
+
+Mixed Reality concept:
+Create screens that show how digital content is triggered by physical location.
+Use AR camera screens, QR scanning screens, floating labels, and location-based unlocks.
+The app should make it clear that digital content appears only when the visitor is physically in front of a specific artwork or inside a specific room.
+Include UI text such as:
+- “Usmeri kamero v oznako ob delu”
+- “Digitalni sloj odklenjen”
+- “Nahajaš se v sobi 2”
+- “Skeniraj oznako za nadaljevanje”
+- “Ta fragment je vezan na prostor razstave”
+
+App structure:
+Create approximately 12–14 mobile screens in iPhone size.
+
+Screen 1: Splash screen
+Title: “Arhiv dvoma”
+Subtitle: “Hibridni vodič po razstavi Walida Raada”
+Button: “Začni ogled”
+
+Screen 2: Exhibition introduction
+Title: “Festival (ne)hvaležnosti”
+Text in Slovenian:
+“Razstava raziskuje odnos med spominom, arhivom, zgodovino in fikcijo. Aplikacija te vodi skozi pet sob razstave in ti pomaga odkrivati digitalne fragmente, ki se odprejo šele v fizičnem prostoru muzeja.”
+Button: “Nadaljuj”
+
+Screen 3: Target user / visit mode
+Title: “Izberi način ogleda”
+Options:
+- “Študijski ogled”
+- “Samostojni ogled”
+- “Vodeni ogled”
+Select “Študijski ogled” as the main path.
+
+Screen 4: Instructions / onboarding
+Title: “Kako deluje?”
+Use three cards:
+1. “Skeniraj oznako”
+Text: “V vsaki sobi poišči QR ali AR oznako.”
+2. “Razišči delo”
+Text: “Odkleni opis, vprašanje in digitalni sloj.”
+3. “Zberi fragmente”
+Text: “Na koncu sestavi svoj arhiv razstave.”
+Button: “Začni raziskovanje”
+
+Screen 5: Exhibition map with 5 rooms
+Title: “Zemljevid razstave”
+Show a simple museum floor map with 5 numbered rooms.
+Room labels:
+- “Soba 1: Uvod v arhiv”
+- “Soba 2: Spomin in dokument”
+- “Soba 3: Mesto kot sled”
+- “Soba 4: Institucija in moč”
+- “Soba 5: Tvoj arhiv”
+Show progress: “0/5 fragmentov zbranih”
+Button: “Pojdi v sobo 1”
+
+Screen 6: AR scan screen for Room 1
+Title: “Soba 1”
+Overlay text:
+“Usmeri kamero v oznako ob delu.”
+Button: “Skeniraj”
+Secondary button: “Preskoči za demo”
+Use a camera-like interface with transparent scanning frame.
+
+Screen 7: Room 1 unlocked content
+Title: “Soba 1: Uvod v arhiv”
+Text:
+“V prvi sobi razstava odpre vprašanje, kako nastajajo zgodbe, ki jim pravimo zgodovina. Arhiv ni samo zbirka dokazov, ampak tudi prostor izbire, interpretacije in izpuščanja.”
+Interactive task:
+“Poglej prostor okoli sebe. Kateri element najbolj deluje kot dokaz?”
+Options:
+- “fotografija”
+- “besedilo”
+- “postavitev”
+- “odsotnost informacij”
+Button: “Shrani fragment”
+Unlocked fragment: “Fragment: ZAČETEK”
+
+Screen 8: Room 2 content
+Title: “Soba 2: Spomin in dokument”
+Description:
+“Ta soba raziskuje napetost med osebnim spominom in dokumentom. Dokument lahko deluje objektivno, vendar je vedno odvisen od konteksta, avtorja in načina prikaza.”
+Task title: “Dokument ali fikcija?”
+Question:
+“Kaj te najbolj prepriča, da je nekaj resnično?”
+Options:
+- “datum”
+- “arhivska fotografija”
+- “uradni jezik”
+- “zaupanje v institucijo”
+Button: “Odkleni fragment”
+Unlocked fragment: “Fragment: DVOM”
+
+Screen 9: Room 3 content
+Title: “Soba 3: Mesto kot sled”
+Description:
+“Prostor mesta lahko deluje kot arhiv. Stavbe, praznine, fotografije in poti nosijo sledi zgodovine, ki niso vedno vidne na prvi pogled.”
+Memory interaction:
+Show a simple visual memory game with 4 cards.
+Card labels:
+- “prostor”
+- “sled”
+- “spomin”
+- “izbris”
+Instruction:
+“Obrni kartice in poišči povezan par pojmov.”
+Button after completion: “Shrani fragment”
+Unlocked fragment: “Fragment: PROSTOR”
+
+Screen 10: Room 4 content
+Title: “Soba 4: Institucija in moč”
+Description:
+“Razstava odpira vprašanje, kdo ima moč ustvarjati, hraniti in razlagati zgodovino. Muzej, arhiv in umetnik niso nevtralni opazovalci, ampak sodelujejo pri oblikovanju pomena.”
+Task:
+“Kdo po tvojem mnenju najbolj vpliva na pomen umetniškega dela?”
+Options:
+- “umetnik”
+- “muzej”
+- “obiskovalec”
+- “zgodovinski kontekst”
+Button: “Odkleni fragment”
+Unlocked fragment: “Fragment: MOČ”
+
+Screen 11: Room 5 content
+Title: “Soba 5: Tvoj arhiv”
+Description:
+“V zadnji sobi obiskovalec poveže zbrane fragmente v osebno interpretacijo razstave.”
+Task:
+“Uredi zbrane fragmente v zaporedje, ki zate najbolje opisuje razstavo.”
+Fragments:
+- “Začetek”
+- “Dvom”
+- “Prostor”
+- “Moč”
+- “Spomin”
+Button: “Zaključi arhiv”
+Unlocked fragment: “Fragment: SPOMIN”
+
+Screen 12: My archive screen
+Title: “Moj arhiv”
+Show collected fragments:
+- “Fragment: ZAČETEK”
+- “Fragment: DVOM”
+- “Fragment: PROSTOR”
+- “Fragment: MOČ”
+- “Fragment: SPOMIN”
+Add section:
+“Shranjena dela”
+“Moji odgovori”
+“Moje opombe”
+Button: “Poglej povzetek”
+
+Screen 13: Final reflection
+Title: “Zaključni razmislek”
+Question:
+“Ali je arhiv vedno dokaz resnice?”
+Input field placeholder:
+“Zapiši svoj razmislek …”
+Button: “Shrani razmislek”
+
+Screen 14: Completion screen
+Title: “Tvoj arhiv razstave je zaključen”
+Text:
+“Obiskal/a si 5 sob, zbral/a 5 fragmentov in ustvaril/a osebno interpretacijo razstave.”
+Badge:
+“Raziskovalec arhiva”
+Buttons:
+- “Prenesi povzetek”
+- “Deli z mentorjem”
+- “Ponovi ogled”
+
+Navigation:
+Make the prototype clickable.
+Connect screens in a clear user journey:
+Splash → Introduction → Visit Mode → Onboarding → Map → Room 1 Scan → Room 1 Content → Room 2 → Room 3 Memory Game → Room 4 → Room 5 → My Archive → Final Reflection → Completion.
+
+Design requirements:
+The result should be a polished high-fidelity Figma prototype, not a low-fidelity wireframe.
+Use realistic mobile UI components.
+Include bottom navigation with:
+- “Zemljevid”
+- “Skeniraj”
+- “Arhiv”
+- “O razstavi”
+Use progress indicators, room status, locked/unlocked states, AR overlays, and archive cards.
+
+Make the content feel educational and suitable for a university design project.
+The app must clearly show:
+1. A real museum exhibition context
+2. A defined target audience
+3. Mixed Reality through QR/AR scanning
+4. Gamification through collecting memory/archive fragments
+5. Pedagogical tasks based on observation, interpretation, memory, and critical thinking
+6. A final personal archive created by the visitor
