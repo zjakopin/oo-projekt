@@ -129,6 +129,36 @@ body{font-family:var(--mono);color:var(--text);font-size:13px;line-height:1.6}
   padding:20px;
 }
 .card-gold{border-color:var(--border-gold)}
+.artist-card{
+  display:grid;
+  grid-template-columns:1fr 78px;
+  gap:16px;
+  align-items:center;
+}
+.artist-portrait{
+  width:78px;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  object-position:center top;
+  border-radius:2px;
+  border:1px solid var(--border-gold);
+  filter:saturate(0.8) contrast(0.95);
+}
+.video-frame{
+  width:100%;
+  margin:0 0 20px;
+  padding:0;
+  border:1px solid var(--border-gold);
+  border-radius:3px;
+  background:var(--surface2);
+  overflow:hidden;
+}
+.room-video{
+  width:100%;
+  display:block;
+  border-radius:2px;
+  background:var(--surface2);
+}
 
 /* ── BUTTONS ────────────────────────────────────────── */
 .btn{
@@ -272,6 +302,55 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
   display:flex;flex-direction:column;justify-content:space-between;
 }
 .flip-back{transform:rotateY(180deg);background:var(--surface3)}
+.photo-flip{height:160px;margin-bottom:20px}
+.photo-flip-portrait{height:auto;aspect-ratio:3/4}
+.photo-flip-1400-933{height:auto;aspect-ratio:1400/933}
+.photo-flip-1400-951{height:auto;aspect-ratio:1400/951}
+.photo-flip-4-3{height:auto;aspect-ratio:4/3}
+.photo-flip .flip-front,.photo-flip .flip-back{padding:0;overflow:hidden;justify-content:center}
+.photo-flip img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-flip .flip-back{align-items:center;text-align:center;padding:24px;background:var(--surface2);overflow-y:auto}
+.photo-flip .flip-back p{font-family:var(--serif);font-size:17px;font-style:italic;color:var(--text);line-height:1.45}
+.photo-flip .flip-back .flip-title{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.photo-flip .flip-back .flip-copy{font-family:var(--serif);font-size:12px;font-style:italic;color:var(--text-dim);line-height:1.55}
+.photo-flip-cue{
+  position:absolute;
+  right:10px;
+  top:10px;
+  background:rgba(14,13,11,0.78);
+  border:1px solid rgba(200,169,110,0.42);
+  border-radius:2px;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:0.1em;
+  line-height:1;
+  padding:6px 7px;
+  text-transform:uppercase;
+}
+.flip-carousel{position:relative;margin-bottom:20px}
+.flip-slide{display:none}
+.flip-slide.active{display:block}
+.carousel-nav{
+  position:absolute;
+  top:50%;
+  z-index:4;
+  transform:translateY(-50%);
+  width:26px;
+  height:42px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+}
+.carousel-prev{left:-10px}
+.carousel-next{right:-10px}
+.carousel-nav[hidden]{display:none}
+.carousel-nav svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.75))}
 
 /* ── TYPEWRITER ─────────────────────────────────────── */
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
@@ -389,6 +468,16 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
   flex-shrink:0;margin-top:2px;
 }
 .mode-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
+.museum-logo{
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:28px;
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-0.08em;
+  color:#5e5e66;
+  margin-bottom:8px;
+}
+.museum-logo span{letter-spacing:-0.12em}
 
 /* ── ARCHIVE CARDS (Soba 04) ────────────────────────── */
 .archive-grid{display:flex;flex-direction:column;gap:12px}
@@ -492,9 +581,10 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
   <div class="screen active" id="screen-splash" style="justify-content:space-between;padding:0 0 0">
     <div class="bg-texture"></div>
     <div class="scan-line"></div>
-    <div class="screen-content" style="display:flex;flex-direction:column;justify-content:space-between;padding:40px 28px 0">
+    <div class="screen-content" style="display:flex;flex-direction:column;justify-content:space-between;padding:72px 28px 0">
       <div>
-        <div class="label fade-up fade-up-1" style="margin-bottom:12px">Moderna galerija Ljubljana · 2025</div>
+        <div class="museum-logo fade-up fade-up-1" aria-label="MG plus MSUM">MG<span>+</span>MSUM</div>
+        <div class="label fade-up fade-up-1" style="margin-bottom:12px">Moderna galerija Ljubljana · 2026</div>
         <h1 class="display fade-up fade-up-2" style="font-size:40px;letter-spacing:-0.01em;margin-bottom:8px">Festival<br><span class="display-italic">(ne)hvaležnosti</span></h1>
         <div class="fade-up fade-up-3" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
           <span class="label" style="color:var(--gold-dim)">Walid Raad</span>
@@ -658,11 +748,14 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
       </div>
       <!-- Info card -->
       <div style="padding:20px 24px 30px">
-        <div class="card">
-          <div class="label" style="margin-bottom:10px">O umetnosti Walida Raada</div>
-          <p style="font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text-dim);line-height:1.7">
-            Libanonsko-ameriški umetnik ustvarja fiktivne arhive o resnični travmi. Meja med dejstvi in fikcijo je njegovo osrednje ustvarjalno orodje.
-          </p>
+        <div class="card artist-card">
+          <div>
+            <div class="label" style="margin-bottom:10px">O umetnosti Walida Raada</div>
+            <p style="font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text-dim);line-height:1.7">
+              Libanonsko-ameriški umetnik ustvarja fiktivne arhive o resnični travmi. Meja med dejstvi in fikcijo je njegovo osrednje ustvarjalno orodje.
+            </p>
+          </div>
+          <img class="artist-portrait" src="/avtorsam.webp" alt="Portret Walida Raada">
         </div>
       </div>
     </div>
@@ -691,11 +784,15 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           <span class="tag">LADJA</span><span class="tag">OROŽJE</span><span class="tag">SPOMIN</span>
         </div>
 
-        <div class="room-img" style="margin-bottom:20px">
-          <div class="room-img-inner">
-            <p class="caption" style="text-align:center;padding:0 20px;font-style:italic">
-              Volkswagen hrošč kot anti-spomenik granati USS New Jersey
-            </p>
+        <div class="flip-card photo-flip" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni sliko sobe">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img src="/soba1-cela-soba.png" alt="Volkswagen hrošč kot anti-spomenik granati USS New Jersey">
+              <span class="photo-flip-cue">Obrni</span>
+            </div>
+            <div class="flip-back">
+              <p>Volkswagen hrošč kot anti-spomenik granati USS New Jersey.</p>
+            </div>
           </div>
         </div>
 
@@ -723,6 +820,18 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
         <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
           Septembra 1983 je USS New Jersey izstrelila 281 granat na Libanon. Granata: 2 metra dolga, 780 kg, enako kot Volkswagen hrošč. Avto v galeriji ni razstavni objekt. Je nadomestek za granato, ki je ustvarila krater pred hišo Raadove družine.
         </p>
+        <div class="flip-card photo-flip photo-flip-portrait" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni sliko kolaža">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img src="/soba1-kolaz.jpg" alt="Kolaž">
+              <span class="photo-flip-cue">Obrni</span>
+            </div>
+            <div class="flip-back">
+              <div class="flip-title">11 kolažev — Playboy / Playgirl, 1983</div>
+              <div class="flip-copy">Raad izhaja iz zbirke naslovnic Playboya in Playgirl, ki jih je njegov bratranec zbiral med vojno v Bejrutu. Izrezani liki v obliki ladje USS New Jersey povežejo mladostniško fascinacijo, erotiko, vojno in travmo v eno podobo.</div>
+            </div>
+          </div>
+        </div>
         <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
           Kolaži združujejo naslovnice revij iz leta 1983, izrezane v obliki profila ladje New Jersey. Raad pripoveduje o fascinaciji z ladjo, ki je uničevala soseske in hkrati postala medijska podoba.
         </p>
@@ -745,6 +854,19 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
               <div class="label" style="color:var(--gold);margin-bottom:6px">↳ SISTEM JE TRANSFORMIRAL TVOJE SPOROČILO</div>
               <p id="granata-transformed" style="font-family:var(--serif);font-size:13px;font-style:italic;color:var(--text-dim);line-height:1.6"></p>
               <p style="font-size:10px;color:var(--text-faint);margin-top:8px">Sporočilo je izginilo. Ostane samo krater.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card photo-flip photo-flip-portrait" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni sliko stene sporočil">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img src="/soba1-stena-sporocil.jpg" alt="Stena sporočil — rekonstrukcija napisov na granate">
+              <span class="photo-flip-cue">Obrni</span>
+            </div>
+            <div class="flip-back">
+              <div class="flip-title">Stena sporočil — rekonstrukcija napisov na granate</div>
+              <div class="flip-copy">Raad je zbral spletne fotografije napisov na granatah iz različnih vojn, iz njih izločil besedila in jih prenesel na galerijsko steno. Sporočila v različnih jezikih razkrivajo, kako se nasilje pogosto prepleta z intimnim, političnim in vsakdanjim jezikom.</div>
             </div>
           </div>
         </div>
@@ -784,12 +906,55 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           <span class="tag">NARAVA</span><span class="tag">POLITIKA</span><span class="tag">ARHIV</span>
         </div>
 
-        <div class="room-img" style="margin-bottom:20px">
-          <div class="room-img-inner">
-            <p class="caption" style="text-align:center;padding:0 20px;font-style:italic">
-              Nestanovitni slapovi, preimenovani po zaveznikih in voditeljih
-            </p>
+        <div class="flip-carousel" data-carousel="slapovi">
+          <div class="flip-slide active">
+            <div class="flip-card photo-flip photo-flip-1400-933" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni prvo sliko slapov">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <img src="/soba2-slapovi-1.jpg" alt="Nestanovitni slapovi">
+                  <span class="photo-flip-cue">Obrni</span>
+                </div>
+                <div class="flip-back">
+                  <div class="flip-title">Slap 1</div>
+                  <div class="flip-copy">Projekcija slapu zapolni zadnjo steno galerije. Pod slapom so razporejene miniaturne figure voditeljev — tistih, ki so med libanonsko državljansko vojno poimenovali bližnje slapove po sebi in svojih zaveznikih.</div>
+                </div>
+              </div>
+            </div>
           </div>
+          <div class="flip-slide">
+            <div class="flip-card photo-flip photo-flip-1400-933" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni drugo sliko slapov">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <img src="/soba2-slapovi-2.jpg" alt="Nestanovitni slapovi">
+                  <span class="photo-flip-cue">Obrni</span>
+                </div>
+                <div class="flip-back">
+                  <div class="flip-title">Slap 2</div>
+                  <div class="flip-copy">Ko so se zavezništva spremenila, so se spremenila tudi imena. Lokalni prebivalci so jih začeli klicati Nestanovitni slapovi — ker nihče ni mogel slediti, kako se imenujejo danes.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flip-slide">
+            <div class="flip-card photo-flip photo-flip-1400-933" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni tretjo sliko slapov">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <img src="/soba2-slapovi-3.jpg" alt="Nestanovitni slapovi">
+                  <span class="photo-flip-cue">Obrni</span>
+                </div>
+                <div class="flip-back">
+                  <div class="flip-title">Voditelji</div>
+                  <div class="flip-copy">Slap teče naprej. Ime je vedno začasno.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-nav carousel-prev" type="button" onclick="event.stopPropagation();moveFlipSlide('slapovi', -1)" aria-label="Prejšnja slika" hidden>
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="carousel-nav carousel-next" type="button" onclick="event.stopPropagation();moveFlipSlide('slapovi', 1)" aria-label="Naslednja slika">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
 
         <div class="kurator-block">
@@ -811,6 +976,58 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
         <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
           V času libanonske državljanske vojne je bila regija pod nadzorom milice, ki je naravne vire uporabljala za izražanje hvaležnosti zaveznikom. Slapovi so bili poimenovani po Titu, Miloševiću, danes po šejku Zayedu. <em>Nestanovitni slapovi</em>, ker nihče ne more slediti.
         </p>
+
+        <div class="flip-carousel" data-carousel="roze">
+          <div class="flip-slide active">
+            <div class="flip-card photo-flip photo-flip-1400-951" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni prvo sliko rože">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <img src="/soba2-roze-1.jpg" alt="Rožnata dalija">
+                  <span class="photo-flip-cue">Obrni</span>
+                </div>
+                <div class="flip-back">
+                  <div class="flip-title">Slika 1 — Rožnata dalija</div>
+                  <div class="flip-copy">Oblast skrita za cvetličnimi listi.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flip-slide">
+            <div class="flip-card photo-flip photo-flip-4-3" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni drugo sliko rože">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <img src="/soba2-roze-2.jpg" alt="Bela marjetica">
+                  <span class="photo-flip-cue">Obrni</span>
+                </div>
+                <div class="flip-back">
+                  <div class="flip-title">Slika 2 — Bela marjetica</div>
+                  <div class="flip-copy">Nedolžnost kot maska.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flip-slide">
+            <div class="flip-card photo-flip photo-flip-4-3" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni tretjo sliko rože">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <img src="/soba2-roze-3.jpg" alt="Rumeno-rožnata dalija">
+                  <span class="photo-flip-cue">Obrni</span>
+                </div>
+                <div class="flip-back">
+                  <div class="flip-title">Slika 3 — Rumeno-rožnata dalija</div>
+                  <div class="flip-copy">Eleganca, ki ne skriva ničesar.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-nav carousel-prev" type="button" onclick="event.stopPropagation();moveFlipSlide('roze', -1)" aria-label="Prejšnja slika" hidden>
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="carousel-nav carousel-next" type="button" onclick="event.stopPropagation();moveFlipSlide('roze', 1)" aria-label="Naslednja slika">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
         <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
           Obveščevalni biro je najel botaničarko iz Bejruta, da je vsakemu generalu in voditelju dodelila kodno ime rože. Kolaži združijo obraze in cvetlice, naravo in propagando.
         </p>
@@ -956,6 +1173,9 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
         <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
           Po Taifskem sporazumu (1991) je Solidere dobilo nalogo rekonstrukcije Beiruta. V 4 letih so z eksplozivi porušili 3x več stavb, kot jih je uničila 15-letna vojna. Z ruševinami so nasuli nove otoke ob obali za luksuzna stanovanja. Stanovalci so bili prisilno izseljeni.
         </p>
+        <div class="video-frame">
+          <video class="room-video" src="/soba4-solidere.mov" muted playsinline controls preload="metadata"></video>
+        </div>
 
         <div class="kurator-block">
           <div class="kurator-head">Kurator · Solidere</div>
@@ -1023,7 +1243,6 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
         <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
           Muzej moderne umetnosti v Bejrutu se je zaprl po dveh tednih (2004). Raad je kustosom sledil na poti v iskanju novega modela: v Gvatemalo, Kanado, Belgijo in Slovenijo. V tej sobi so prototipi z dvojnimi nogami in napisi, najdeni na stenah med prenovo.
         </p>
-
         <div class="kurator-block">
           <div class="kurator-head">Kurator · Museum of Mortal Guilt</div>
           <p class="kurator-text">Po prenovi Moderne galerije je hišnik podvojil noge eksponatov, za ziher, ker se ni orientiral. Dezorientacija kot metoda: predmet ima svojo senco, svojo protezo, svojo drugo verzijo.</p>
@@ -1040,20 +1259,32 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           </div>
         </div>
 
-        <!-- Guilt figure -->
-        <div style="margin-bottom:20px;background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:20px;text-align:center">
-          <div class="label" style="margin-bottom:14px">Prototip dvojnih nog</div>
-          <div class="guilt-figure">
-            <div class="head" id="g-head"></div>
-            <div class="torso" id="g-torso"></div>
-            <div class="legs-container">
-              <div class="leg" id="g-leg1"></div>
-              <div class="leg" id="g-leg2"></div>
-              <div class="leg" id="g-leg3" style="opacity:0.4;transform:translateX(-6px)"></div>
-              <div class="leg" id="g-leg4" style="opacity:0.4;transform:translateX(6px)"></div>
+        <div class="flip-card photo-flip photo-flip-1400-933" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni sliko prototipa dvojnih nog">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img src="/soba5-velikonogic.jpg" alt="Prototip dvojnih nog">
+              <span class="photo-flip-cue">Obrni</span>
+            </div>
+            <div class="flip-back">
+              <div class="flip-copy">Cela soba prototipov z dvojnimi nogami in stenskimi poslikavami v ozadju — povečave restavratorskih skic z mehurčki kletvic, ki naj bi jih dela sama izgovarjala med restavriranjem.</div>
             </div>
           </div>
-          <p class="caption" style="font-style:italic;margin-top:8px">Vsak predmet v zbirki ima svojo senco in svojo resnico.</p>
+        </div>
+
+        <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
+          Postavlja pod vprašaj, kaj sploh je umetnost. Prototipi brez glav, restavratorske skice s kletvicami, dokumenti iz skladišča — nobena od teh stvari ni nastala z namenom, da bi bila razstavljena. A Raad jih postavi v muzej in s tem odpre vprašanje: ali je to umetnost, ker je tukaj? Ali bo postala umetnost šele čez čas? Raad ne trdi, da je to umetnost. Trdi, da moramo biti odprti do možnosti, da se bo razumevanje umetnosti v prihodnosti spremenilo — in da je to sopostavljanje v muzeju prvi korak do tega. Z zdravo mero cinizma.
+        </p>
+
+        <div class="flip-card photo-flip photo-flip-4-3" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni sliko restavratorske skice">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img src="/soba5-restavratorska-skica.jpg" alt="Povečava restavratorske skice">
+              <span class="photo-flip-cue">Obrni</span>
+            </div>
+            <div class="flip-back">
+              <div class="flip-copy">Povečava restavratorske skice z označbami poškodb — kletvice in slengi v barvnih mehurčkih, ki naj bi jih restavratorka slišala med delom. Umetniško delo govori.</div>
+            </div>
+          </div>
         </div>
 
         <div class="divider"></div>
@@ -1343,6 +1574,23 @@ function revealFragment(roomNum) {
 function showDiscussion(roomNum) {
   const card = document.querySelector('#screen-room' + roomNum + ' .discussion-card');
   if (card) card.classList.add('visible');
+}
+
+function moveFlipSlide(carouselName, direction) {
+  const carousel = document.querySelector('[data-carousel="' + carouselName + '"]');
+  if (!carousel) return;
+  const slides = Array.from(carousel.querySelectorAll('.flip-slide'));
+  const activeIndex = slides.findIndex(slide => slide.classList.contains('active'));
+  const nextIndex = Math.max(0, Math.min(slides.length - 1, activeIndex + direction));
+  if (nextIndex === activeIndex) return;
+  slides.forEach((slide, index) => {
+    slide.classList.toggle('active', index === nextIndex);
+    slide.querySelectorAll('.flip-inner.flipped').forEach(inner => inner.classList.remove('flipped'));
+  });
+  const prev = carousel.querySelector('.carousel-prev');
+  const next = carousel.querySelector('.carousel-next');
+  if (prev) prev.hidden = nextIndex === 0;
+  if (next) next.hidden = nextIndex === slides.length - 1;
 }
 
 function completeRoom(num) {
