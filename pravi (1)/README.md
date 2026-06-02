@@ -1,11 +1,35 @@
+# Pravi
 
-  # pravi
+## How to run the website
 
-  This is a code bundle for pravi. The original project is available at https://www.figma.com/design/GiPkL1d3aLDjP8ZcRhxc0k/pravi.
+1. Open a terminal in this folder:
 
-  ## Running the code
+```bash
+cd "pravi (1)"
+```
 
-  Run `npm i` to install the dependencies.
+2. Install the dependencies:
 
-  Run `npm run dev` to start the development server.
-  
+```bash
+npm install
+```
+
+3. Start the website:
+
+```bash
+npm run dev
+```
+
+4. Open the local URL shown in the terminal.
+
+It is usually:
+
+```text
+http://localhost:5173/
+```
+
+## Build for production
+
+```bash
+npm run build
+```

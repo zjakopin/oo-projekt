@@ -306,13 +306,15 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
 .photo-flip-portrait{height:auto;aspect-ratio:3/4}
 .photo-flip-1400-933{height:auto;aspect-ratio:1400/933}
 .photo-flip-1400-951{height:auto;aspect-ratio:1400/951}
+.photo-flip-1786-1116{height:auto;aspect-ratio:1786/1116}
+.photo-flip-829-971{height:auto;aspect-ratio:829/971}
 .photo-flip-4-3{height:auto;aspect-ratio:4/3}
 .photo-flip .flip-front,.photo-flip .flip-back{padding:0;overflow:hidden;justify-content:center}
 .photo-flip img{width:100%;height:100%;object-fit:cover;display:block}
 .photo-flip .flip-back{align-items:center;text-align:center;padding:24px;background:var(--surface2);overflow-y:auto}
-.photo-flip .flip-back p{font-family:var(--serif);font-size:17px;font-style:italic;color:var(--text);line-height:1.45}
-.photo-flip .flip-back .flip-title{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.photo-flip .flip-back .flip-copy{font-family:var(--serif);font-size:12px;font-style:italic;color:var(--text-dim);line-height:1.55}
+.photo-flip .flip-back p{font-family:var(--serif);font-size:21px;font-style:italic;color:var(--text);line-height:1.35}
+.photo-flip .flip-back .flip-title{font-family:var(--mono);font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.photo-flip .flip-back .flip-copy{font-family:var(--serif);font-size:16px;font-style:italic;color:var(--text-dim);line-height:1.42}
 .photo-flip-cue{
   position:absolute;
   right:10px;
@@ -534,6 +536,8 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
 .fragment-card.revealed{display:block}
 .mode-teal-active .fragment-card,.mode-amber-active .fragment-card{display:block;border-color:var(--border-gold);background:rgba(200,169,110,0.04);color:var(--gold)}
 .mode-purple-active .solo-hidden{display:none!important}
+.mode-purple-active .qr-context-unlocked .solo-hidden{display:block!important}
+.mode-purple-active .qr-context-unlocked .curator-question{display:block}
 .mode-purple-active .interaction-box{margin-top:20px}
 .class-results{margin:20px 0;padding:16px;background:var(--surface2);border:1px solid var(--border-gold);border-radius:3px;text-align:left}
 .class-bar{height:6px;background:rgba(255,255,220,0.08);border-radius:1px;overflow:hidden;margin-top:5px}
@@ -552,6 +556,7 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
 .qr-dot{width:8px;height:8px;background:var(--purple);border-radius:1px}
 .qr-reveal{display:none;margin-top:12px;padding:12px 14px;background:var(--surface);border:1px solid rgba(122,106,176,0.2);border-radius:2px;text-align:left}
 .qr-reveal.visible{display:block}
+.qr-reveal.visible > div:first-child{font-size:14px!important;letter-spacing:0.12em!important;margin-bottom:10px!important}
 #screen-onboard .step-dots{display:flex;gap:6px;justify-content:center;margin:16px 0}
 #screen-onboard .step-dot{width:6px;height:6px;border-radius:50%;background:var(--text-faint);transition:background 0.3s}
 #screen-onboard .step-dot.active{background:var(--gold)}
@@ -587,14 +592,14 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
         <div class="label fade-up fade-up-1" style="margin-bottom:12px">Moderna galerija Ljubljana · 2026</div>
         <h1 class="display fade-up fade-up-2" style="font-size:40px;letter-spacing:-0.01em;margin-bottom:8px">Festival<br><span class="display-italic">(ne)hvaležnosti</span></h1>
         <div class="fade-up fade-up-3" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
-          <span class="label" style="color:var(--gold-dim)">Walid Raad</span>
+          <span class="label" style="color:var(--gold-dim);font-size:14px">Walid Raad</span>
         </div>
-        <p class="caption fade-up fade-up-4" style="margin-top:16px;max-width:280px;line-height:1.7;font-family:var(--serif);font-size:14px;font-style:italic;color:var(--text-dim)">
+        <p class="caption fade-up fade-up-4" style="margin-top:16px;max-width:320px;line-height:1.35;font-family:var(--serif);font-size:18px;font-style:italic;color:var(--text-dim)">
           »Arhiv ni spomin. Je njegova proteza — nadomestek za tisto, kar smo izgubili.«
         </p>
       </div>
-      <div class="fade-up fade-up-4" style="padding-bottom:8px">
-        <p style="font-size:11px;color:var(--text-faint);margin-bottom:20px;letter-spacing:0.04em">Izberite način ogleda razstave</p>
+      <div class="fade-up fade-up-4" style="padding-bottom:8px;margin-top:18px">
+        <p style="font-size:13px;color:var(--text-faint);margin-bottom:20px;letter-spacing:0.02em;white-space:nowrap">Izberite način ogleda razstave</p>
         <div class="mode-cards">
           <div class="mode-card active" id="mode-teal" onclick="selectMode('teal')">
             <div class="mode-icon" style="background:rgba(42,155,138,0.12);color:var(--teal)">
@@ -632,16 +637,16 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
   <div class="screen" id="screen-onboard" style="padding-top:44px">
     <div class="screen-content" style="display:flex;flex-direction:column;padding:24px 28px 20px">
       <div style="margin-bottom:20px">
-        <div class="label" style="margin-bottom:8px;color:var(--gold-dim)" id="onboard-mode-label">Voden ogled</div>
+        <div class="label" style="margin-bottom:8px;color:var(--gold-dim);font-size:14px" id="onboard-mode-label">Voden ogled</div>
         <h2 class="display" style="font-size:24px;margin-bottom:6px">Kako bo potekalo</h2>
-        <p class="caption" style="font-style:italic;font-family:var(--serif)">Kratek vodič skozi razstavo</p>
+        <p class="caption" style="font-style:italic;font-family:var(--serif);font-size:16px">Kratek vodič skozi razstavo</p>
       </div>
       <div id="onboard-step-0" class="onboard-step active">
         <div class="onboard-icon" style="background:rgba(200,169,110,0.1);color:var(--gold)">
           <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </div>
         <h3 class="display-italic" style="font-size:20px;text-align:center;margin-bottom:14px">5 sob razstave</h3>
-        <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;text-align:center">
+        <p style="font-family:var(--serif);font-size:16px;color:var(--text-dim);line-height:1.55;text-align:center">
           Razstava <em>Festival (ne)hvaležnosti</em> Walida Raada se odvija v petih sobah Moderne galerije Ljubljana. Vsaka soba je arhiv. Vsak arhiv skriva fikcijo.
         </p>
       </div>
@@ -650,7 +655,7 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3"/></svg>
         </div>
         <h3 class="display-italic" style="font-size:20px;text-align:center;margin-bottom:14px">Način ogleda</h3>
-        <p id="onboard-mode-description" style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;text-align:center">
+        <p id="onboard-mode-description" style="font-family:var(--serif);font-size:16px;color:var(--text-dim);line-height:1.55;text-align:center">
           Sledite razstavi s pomočjo digitalnega kuratorskega komentarja. Pred vsako interakcijo vas pričaka vprašanje za razmislek, po ogledu pa prejmete kratek povzetek svojih izbir in interpretacij.
         </p>
       </div>
@@ -659,7 +664,7 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           <svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 01-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/></svg>
         </div>
         <h3 class="display-italic" style="font-size:20px;text-align:center;margin-bottom:14px">Interakcije brez pravilnih odgovorov</h3>
-        <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;text-align:center">
+        <p style="font-family:var(--serif);font-size:16px;color:var(--text-dim);line-height:1.55;text-align:center">
           V vsaki sobi boste naleteli na nalogo. Ni pravilnih odgovorov, vaš odziv je del razstave.
         </p>
       </div>
@@ -813,7 +818,6 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           </div>
           <div class="qr-reveal" id="qr-reveal-1">
             <div style="font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple);margin-bottom:6px">↳ Kontekst odklenjen</div>
-            <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;font-style:italic">Na eni od granat je Raadov bratranec našel napis: "Are you out of breath yet?" Tradicija pisanja na granate sega v 1. svetovno vojno. Raad ladje nikoli ne pokaže direktno.</p>
           </div>
         </div>
 
@@ -969,7 +973,6 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           </div>
           <div class="qr-reveal" id="qr-reveal-2">
             <div style="font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple);margin-bottom:6px">↳ Kontekst odklenjen</div>
-            <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;font-style:italic">Ob slapovih visijo kolaži: obrazi generalov in voditeljev, obdani s cvetlicami. Obveščevalni biro je najel botaničarko, ki je vsakemu dodelila kodno ime rože.</p>
           </div>
         </div>
 
@@ -1086,14 +1089,15 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           <span class="tag">PALETE</span><span class="tag">INSTITUCIJA</span><span class="tag">LASTNIŠTVO</span>
         </div>
 
-        <div class="room-img" style="margin-bottom:20px">
-          <div class="room-img-inner" style="gap:8px;display:flex;align-items:flex-end;justify-content:center;padding:0 30px">
-            <!-- Stylized figure silhouettes -->
-            <div style="width:2px;height:90px;background:rgba(232,228,212,0.08);border-radius:1px"></div>
-            <div style="width:2px;height:110px;background:rgba(232,228,212,0.12);border-radius:1px"></div>
-            <div style="width:2px;height:70px;background:rgba(232,228,212,0.06);border-radius:1px"></div>
-            <div style="width:2px;height:130px;background:rgba(232,228,212,0.15);border-radius:1px"></div>
-            <div style="width:2px;height:80px;background:rgba(232,228,212,0.09);border-radius:1px"></div>
+        <div class="flip-card photo-flip photo-flip-1786-1116" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni sliko palet">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img src="/soba3-palete.jpg" alt="Slike na paletah">
+              <span class="photo-flip-cue">Obrni</span>
+            </div>
+            <div class="flip-back">
+              <div class="flip-copy">Slike na paletah — transportnih lesenih okvirjih za orožje. Kopije del, ki so danes uničena ali izgubljena. Za njimi barvne folije z diagrami in označbami, kot da čakajo na naslednji prevoz. Kam — ni jasno.</div>
+            </div>
           </div>
         </div>
 
@@ -1113,13 +1117,24 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           </div>
           <div class="qr-reveal" id="qr-reveal-3">
             <div style="font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple);margin-bottom:6px">↳ Kontekst odklenjen</div>
-            <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;font-style:italic">V skulpture: kolaži iz fotografij v arhivu Moderne galerije, prazni prostori z rdečo zaveso, razstave brez umetnin, samo kavlji, slike brez del, le njihove sence.</p>
           </div>
         </div>
 
         <p style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px">
           Raad razlaga: libanonska vojna je bila tako travmatična, da se Libanon ne more vrniti k modernizmu in napredku. Ta umetnost pri njih nima več funkcije. Za zahod pa ima funkcijo eksotike.
         </p>
+
+        <div class="flip-card photo-flip photo-flip-829-971" onclick="this.querySelector('.flip-inner').classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0" aria-label="Obrni sliko The Leaks">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img src="/soba3-the-leaks.jpg" alt="The Leaks">
+              <span class="photo-flip-cue">Obrni</span>
+            </div>
+            <div class="flip-back">
+              <div class="flip-copy">To so The Leaks — poročila vodovodarjev o mokrih lisah na stropu in stenah Moderne galerije. Rumene packe so oznake madežev. Vodovodarji so ugotovili, da ni nobene napake v napeljavi — stavba se je po njihovem mnenju znojila sama od sebe, iz strahu, panike ali živčnosti.</div>
+            </div>
+          </div>
+        </div>
 
         <div class="divider"></div>
 
@@ -1189,7 +1204,6 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           </div>
           <div class="qr-reveal" id="qr-reveal-4">
             <div style="font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple);margin-bottom:6px">↳ Kontekst odklenjen</div>
-            <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;font-style:italic">Stanovalci, ki so izgubili domove, pripovedujejo: tam kjer stojijo novi nebotičniki, oni še vedno vidijo stare stavbe. Travmatični spomin kot arhitekturno strahovanje.</p>
           </div>
         </div>
 
@@ -1255,7 +1269,6 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
           </div>
           <div class="qr-reveal" id="qr-reveal-5">
             <div style="font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple);margin-bottom:6px">↳ Kontekst odklenjen</div>
-            <p style="font-family:var(--serif);font-size:13px;color:var(--text-dim);line-height:1.7;font-style:italic">Med prenovo Moderne galerije so na stenah našli napise. Raad jih razstavlja skupaj s prototipi, brez hierarhije med dokumentom in napako, med arhivom in grafitom.</p>
           </div>
         </div>
 
@@ -1321,7 +1334,7 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
   <div class="screen" id="screen-end" style="padding-top:44px">
     <div class="screen-content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;min-height:700px">
       <div style="text-align:center;max-width:320px">
-        <div class="label" style="margin-bottom:20px;color:var(--gold-dim)">Konec ogleda</div>
+        <div class="label" style="margin-bottom:20px;color:var(--gold-dim);font-size:16px">Konec ogleda</div>
         <h2 class="display-italic" style="font-size:34px;line-height:1.2;margin-bottom:20px">
           Hvala za<br>(ne)hvaležnost.
         </h2>
@@ -1329,6 +1342,7 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(255,
         <p id="end-summary" style="font-family:var(--serif);font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:28px;font-style:italic">
           Walid Raad nam je pokazal, da vsak arhiv laga — in da v tej laži tiči edina resnica, ki jo imamo o preteklosti.
         </p>
+        <p id="end-mode-note" style="font-family:var(--serif);font-size:18px;color:var(--text);line-height:1.45;margin-bottom:28px;font-style:italic"></p>
         <div style="background:var(--surface2);border:1px solid var(--border);border-radius:3px;padding:16px;margin-bottom:28px;text-align:left">
           <div class="label" style="margin-bottom:8px">Vaš ogled</div>
           <div id="end-stats"></div>
@@ -1408,6 +1422,19 @@ const modeDescriptions = {
   amber: 'Razstavo raziskujete skupaj s skupino. V vsaki sobi vas čaka časovno omejena naloga, vprašanje za razpravo in možnost primerjave odgovorov z drugimi udeleženci. Na koncu si ogledate skupne rezultate razreda.',
   purple: 'Razstavo odkrivate v svojem ritmu. Brez dolgih razlag — z QR/AR skeniranjem postopoma odklepate fragmente, slike in kratke namige. Na koncu prejmete osebni povzetek svojega obiska.'
 };
+const fontScale = 1.16;
+
+function enlargeProjectType(root) {
+  const scope = root || document.getElementById('app-shell');
+  if (!scope) return;
+  scope.querySelectorAll('h1,h2,h3,p,span,button,input,textarea,div.label,div.caption,div.mono-sm,div.room-title,div.room-sub,div.tag,div.kurator-text,div.flip-title,div.flip-copy').forEach(el => {
+    if (el.dataset.fontScaled === 'true') return;
+    const size = parseFloat(window.getComputedStyle(el).fontSize);
+    if (!Number.isFinite(size)) return;
+    el.style.fontSize = (size * fontScale).toFixed(2) + 'px';
+    el.dataset.fontScaled = 'true';
+  });
+}
 
 function selectMode(mode) {
   state.mode = mode;
@@ -1416,6 +1443,7 @@ function selectMode(mode) {
   updateOnboardModeText();
   applyModeClass();
   setupModeAddons();
+  enlargeProjectType();
 }
 
 function updateOnboardModeText() {
@@ -1450,6 +1478,7 @@ function goTo(screenId) {
   next.querySelector('.screen-content') && (next.querySelector('.screen-content').scrollTop = 0);
   applyModeClass();
   setupModeAddons();
+  enlargeProjectType();
   if (!screenId.startsWith('screen-room')) stopSchoolTimer();
   if(screenId==='screen-onboard'){
     updateOnboardModeText();
@@ -1626,6 +1655,15 @@ function buildEndStats() {
       summary.innerHTML = 'Ostane sled, ne razlaga.';
     }
   }
+  const modeNote = document.getElementById('end-mode-note');
+  if (modeNote) {
+    const notes = {
+      teal: 'Walid Raad je vse, kar ste danes videli, dokumentiral, arhiviral in razstavil. Ali je res — tega ne ve nihče. Niti on sam.',
+      amber: 'Vsak arhiv je bil nekoč odločitev, kaj ohraniti in kaj pozabiti. Vprašajte se: katere odločitve ste danes sprejeli vi?',
+      purple: 'Vsaka podobnost je le in zgolj naključje.'
+    };
+    modeNote.textContent = notes[state.mode];
+  }
   const rows = [
     ['Način ogleda', `<span style="color:${modeColor}">${modeLabels[state.mode]}</span>`],
     ['Obiskanih sob', `${state.visited.size} / 5`],
@@ -1639,6 +1677,7 @@ function buildEndStats() {
       <span style="color:var(--text)">${v}</span>
     </div>
   `).join('') + buildClassResults();
+  enlargeProjectType(document.getElementById('screen-end'));
 }
 
 function buildClassResults() {
@@ -1983,6 +2022,11 @@ function scanQR(el,revealId) {
       var roomNum = parseInt(match[1], 10);
       state.qrUnlocked.add(roomNum);
       revealFragment(roomNum);
+      var room = document.getElementById('screen-room' + roomNum);
+      if (room) {
+        room.classList.add('qr-context-unlocked');
+        enlargeProjectType(room);
+      }
     }
     el.style.borderColor='';
     var cap=el.querySelector('p');
@@ -2014,6 +2058,7 @@ function applyModeClass(){
 applyModeClass();
 updateOnboardModeText();
 setupModeAddons();
+enlargeProjectType();
 
 // ── INIT ─────────────────────────────────────────────
 // Nothing extra needed — all screens init on navigation
